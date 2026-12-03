@@ -8,6 +8,9 @@ typedef struct s_list
     struct s_list *next;
 }              t_list;
 
+
+//mohaed sbaaaa3333 
+
 #include<stdlib.h>
 #include<limits.h>
 
