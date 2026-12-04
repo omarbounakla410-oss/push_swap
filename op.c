@@ -16,6 +16,7 @@ void  ft_sab(t_list **list , char c)
     else
         write(1,"sb\n",3);
 }
+
 void ft_ss(t_list **list)
 {
     ft_sab(list,'a');
@@ -34,6 +35,7 @@ static void ft_push(t_list **src, t_list **dst)
     node->next = *dst;
     *dst = node;
 }
+
 void ft_pa(t_list **a, t_list **b)
 {
     if (!b || !*b)
@@ -49,6 +51,7 @@ void ft_pb(t_list **a, t_list **b)
     ft_push(a,b);
     write(1,"pb\n",3);
 }
+
 static void ft_rotate(t_list **la)
 {
     t_list *current ; 
