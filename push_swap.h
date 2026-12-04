@@ -8,6 +8,13 @@ typedef struct s_list
     struct s_list *next;
 }              t_list;
 
+typedef enum s_mode
+{
+    ADAPTIVE,
+    SIMPLE,
+    MEDIUM,
+    COMPLEX
+}   t_mode;
 
 //mohaed sbaaaa3333 
 

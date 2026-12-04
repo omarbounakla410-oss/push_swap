@@ -6,25 +6,12 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:36 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/03 16:10:40 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:57:27 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 #include "libft/libft.h"
-
-unsigned int	ft_lstsize(t_list *list)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (list)
-	{
-		i++;
-		list = list->next;
-	}
-	return (i);
-}
+#include "push_swap.h"
 
 double	compute_disorder(t_list *list)
 {
@@ -52,13 +39,12 @@ double	compute_disorder(t_list *list)
 		return (0);
 	return (mistakes / total_pairs);
 }
-int ft_error()
-{
-    ft_putstr_fd("Error\n", 1);
-    return (0);
-}
-// return dial parsing dial lflag ->> 0 = adaptive |1 = simple | 2 = medium | 3 complex
 
+int	ft_error(void)
+{
+	ft_putstr_fd("Error\n", 2);
+	return (1);
+}
 
 int	adaptive_sort(t_list *a, t_list *b, double disorder)
 {
@@ -69,25 +55,23 @@ int	adaptive_sort(t_list *a, t_list *b, double disorder)
 	return (complex_sort(a, b));
 }
 
-
 int	sort(t_list *a, t_list *b, int mode)
 {
 	double	disorder;
 
-	if (mode == 0)
+	if (mode == ADAPTIVE)
 	{
 		disorder = compute_disorder(a);
 		return (adaptive_sort(a, b, disorder));
 	}
-	else if (mode == 1)
+	else if (mode == SIMPLE)
 		return (simple_sort(a, b));
-	else if (mode == 2)
+	else if (mode == MEDIUM)
 		return (medium_sort(a, b));
-	else if (mode == 3)
+	else if (mode == COMPLEX)
 		return (complex_sort(a, b));
 	return (-1);
 }
-
 
 int	main(int ac, char **av)
 {
@@ -111,5 +95,6 @@ int	main(int ac, char **av)
 	if (sort(a, b, mode) == -1)
 		return (free_stack(&a), ft_error());
 	free_stack(&a);
+	free_stack(&b);
 	return (0);
 }
