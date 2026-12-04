@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:36 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/04 16:26:07 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/04 19:08:31 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,10 @@ int	sort(t_list *a, t_list *b, int mode)
 {
 	double	disorder;
 
+	if (check_duplicates(a))
+		return (free_stack(&a), ft_error());
+	if (is_sorted(a))
+		return (free_stack(&a), 0);
 	if (mode == ADAPTIVE)
 	{
 		disorder = compute_disorder(a);
