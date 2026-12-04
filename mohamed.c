@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:36 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/04 16:07:34 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:12:56 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int	main(int ac, char **av)
 	mode = check_flag(av, &ac);
 	if (mode == -1)
 		return (ft_error());
-	if (parse_args(&a, ac, av, flags) == -1)
+	if (parse_args(&a, ac, av, *flags) == -1)
 		return (free_stack(&a), ft_error());
 	if (check_duplicates(a))
 		return (free_stack(&a), ft_error());

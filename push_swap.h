@@ -28,6 +28,12 @@ typedef enum s_mode
     COMPLEX
 }   t_mode;
 
+typedef struct s_flags
+{
+    t_mode  mode;
+    int     bench;
+}   t_flags;
+
 typedef enum s_opps
 {
     OP_SA,
