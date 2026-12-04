@@ -4,7 +4,6 @@
 
 #include<stdlib.h>
 #include<limits.h>
-#include "libft/libft.h"
 
 typedef struct s_node
 {
@@ -49,6 +48,11 @@ typedef enum s_opps
     OP_RRR,
     OP_COUNT
 }  t_opps;
+
+void	stack_swap(t_node **stack);
+t_node	*node_new(int value);
+void	stack_swap(t_node **stack);
+void	stack_rotate(t_node **stack);
 
 #endif
 
