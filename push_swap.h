@@ -2,11 +2,23 @@
 #ifndef PUSH_SWAP
 #define PUSH_SWAP
 
-typedef struct s_list
+#include<stdlib.h>
+#include<limits.h>
+#include "libft/libft.h"
+
+typedef struct ss_list
 {
-    int i ; 
+    int value ; 
     struct s_list *next;
 }              t_list;
+
+
+typedef struct s_input
+{
+    char *s;
+    struct s_input *next;
+} t_input;
+
 
 typedef enum s_mode
 {
@@ -16,11 +28,22 @@ typedef enum s_mode
     COMPLEX
 }   t_mode;
 
-//mohaed sbaaaa3333 
-
-#include<stdlib.h>
-#include<limits.h>
+typedef enum s_opps
+{
+    OP_SA,
+    OP_SB,
+    OP_SS,
+    OP_PA,
+    OP_PB,
+    OP_RA,
+    OP_RB,
+    OP_RR,
+    OP_RRA,
+    OP_RRB,
+    OP_RRR,
+    OP_COUNT
+}  t_opps;
 
 #endif
 
-  
+
