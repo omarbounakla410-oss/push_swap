@@ -1,7 +1,7 @@
 #include "push_swap.h"
 
 
-void  ft_sab(t_list **list , char c)
+void  ft_sab(t_node **list , char c)
 {
     int temp ; 
 
@@ -17,16 +17,16 @@ void  ft_sab(t_list **list , char c)
         write(1,"sb\n",3);
 }
 
-void ft_ss(t_list **list)
+void ft_ss(t_node **list)
 {
     ft_sab(list,'a');
     ft_sab(list,'b');
     write(1, "ss\n", 3);
 }
 
-static void ft_push(t_list **src, t_list **dst)
+static void ft_push(t_node **src, t_node **dst)
 {
-    t_list *node; 
+    t_node *node; 
 
 	if (!src || !dst || !*src)
 		return ;
@@ -36,7 +36,7 @@ static void ft_push(t_list **src, t_list **dst)
     *dst = node;
 }
 
-void ft_pa(t_list **a, t_list **b)
+void ft_pa(t_node **a, t_node **b)
 {
     if (!b || !*b)
 		return ;
@@ -44,7 +44,7 @@ void ft_pa(t_list **a, t_list **b)
     write(1,"pa\n",3);
 }
 
-void ft_pb(t_list **a, t_list **b)
+void ft_pb(t_node **a, t_node **b)
 {
     if (!a || !*a)
 		return ;
@@ -52,10 +52,10 @@ void ft_pb(t_list **a, t_list **b)
     write(1,"pb\n",3);
 }
 
-static void ft_rotate(t_list **la)
+static void ft_rotate(t_node **la)
 {
-    t_list *current ; 
-    t_list *tmp ;
+    t_node *current ; 
+    t_node *tmp ;
 
     if(!la || !*la || !(*la)->next)
         return;
@@ -72,7 +72,7 @@ static void ft_rotate(t_list **la)
 
 }
 
-void ft_ra(t_list **a)
+void ft_ra(t_node **a)
 {
     if (!a || !*a || !(*a)->next)
 		return ;
@@ -80,14 +80,14 @@ void ft_ra(t_list **a)
     write(1,"ra\n",3);
 }
 
-void ft_rb(t_list **b)
+void ft_rb(t_node **b)
 {
     if (!b || !*b || !(*b)->next)
 		return ;
     ft_rotate(b);
     write(1,"rb\n",3);
 }
-void ft_rr(t_list **a,t_list **b)
+void ft_rr(t_node **a,t_node **b)
 {
    ft_rotate(a);
    ft_rotate(b);
