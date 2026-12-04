@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:36 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/04 16:12:56 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:26:07 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ double	compute_disorder(t_list *list)
 		while (curr2)
 		{
 			total_pairs++;
-			if (curr1->i > curr2->i)
+			if (curr1->value > curr2->value)
 				mistakes++;
 			curr2 = curr2->next;
 		}
