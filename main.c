@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 17:32:29 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/05 17:44:50 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,10 @@ int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 {
 	double	disorder;
 
+	if (check_duplicates(a))
+		return (-1);
 	disorder = compute_disorder(a);
 	opps->disorder = disorder;
-	if (check_duplicates(a) == -1)
-		return (-1);
 	if (is_sorted(a))
 		return (0);
 	if (mode == ADAPTIVE)

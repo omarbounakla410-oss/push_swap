@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:53:40 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 13:34:16 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/05 18:14:34 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,5 +71,26 @@ int sb(t_node **b, t_opps *opps);
 int ss(t_node **a, t_node **b, t_opps *opps);
 int pa(t_node **a, t_node **b, t_opps *opps);
 int pb(t_node **a, t_node **b, t_opps *opps);
+int	ra(t_node **a, t_opps *opps);
+int	rb(t_node **b, t_opps *opps);
+int	rr(t_node **a, t_node **b, t_opps *opps);
+int	rrb(t_node **b, t_opps *opps);
+int	rra(t_node **a, t_opps *opps);
+int	rrr(t_node **a, t_node **b, t_opps *opps);
+int *make_the_int_tab(int *tab ,char **v , int ret);
+char    **ft_split(char const *s, char c);
+int new_atoi(char *c, int *check);
+void    init_bench(t_opps *opps, t_flags *flags);
+size_t  ft_strlen(const char *s);
+int	count(char **v, int ret);
+int ft_flags(char *c1 , char *c2 , t_flags *f,  int ac);
+int ft_args(t_node **a , char **v, int ret);
+char    *ft_substr(char const *s, unsigned int start, size_t len);
+size_t	ft_strlen(const char *s);
+int is_strnum(char *c);
+size_t   ft_min(size_t a, size_t b);
+int ft_error(void);
+int adaptive_sort(t_node **a, t_node **b, double disorder, t_opps *opps);
 
 #endif
+
