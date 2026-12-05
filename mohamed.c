@@ -6,19 +6,19 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:25:36 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/04 16:26:07 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/04 19:16:10 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "push_swap.h"
 
-double	compute_disorder(t_list *list)
+double	compute_disorder(t_node *list)
 {
 	double	mistakes;
 	double	total_pairs;
-	t_list	*curr1;
-	t_list	*curr2;
+	t_node	*curr1;
+	t_node	*curr2;
 
 	curr1 = list;
 	mistakes = 0;
@@ -46,7 +46,7 @@ int	ft_error(void)
 	return (1);
 }
 
-int	adaptive_sort(t_list *a, t_list *b, double disorder)
+int	adaptive_sort(t_node *a, t_node *b, double disorder)
 {
 	if (disorder < 0.2)
 		return (simple_sort(a, b));
@@ -55,10 +55,14 @@ int	adaptive_sort(t_list *a, t_list *b, double disorder)
 	return (complex_sort(a, b));
 }
 
-int	sort(t_list *a, t_list *b, int mode)
+int	sort(t_node *a, t_node *b, int mode)
 {
 	double	disorder;
 
+	if (check_duplicates(a))
+		return (free_stack(&a), ft_error());
+	if (is_sorted(a))
+		return (free_stack(&a), 0);
 	if (mode == ADAPTIVE)
 	{
 		disorder = compute_disorder(a);
@@ -75,10 +79,10 @@ int	sort(t_list *a, t_list *b, int mode)
 
 int	main(int ac, char **av)
 {
-	t_list	*a;
-	t_list	*b;
+	t_node	*a;
+	t_node	*b;
 	int		mode;
-	char **flags;
+	char	**flags;
 
 	flags = NULL;
 	a = NULL;
