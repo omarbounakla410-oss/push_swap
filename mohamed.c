@@ -82,7 +82,7 @@ int	main(int ac, char **av)
 	t_node	*a;
 	t_node	*b;
 	int		mode;
-	char **flags;
+	char	**flags;
 
 	flags = NULL;
 	a = NULL;
