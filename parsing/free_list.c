@@ -1,26 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   free_list.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 12:59:52 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 13:02:31 by mlrhali          ###   ########.fr       */
+/*   Created: 2026/12/05 18:17:56 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/05 18:17:57 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-int	ft_putstr_fd(char *s, int fd)
+void	free_list(t_node **head)
 {
-	if (!s)
-		return (-1);
-	while (*s)
-    {
-        if (write(fd, s, 1) == -1)
-            return (-1);
-        s++;
-    }
-    return (1);
+	t_node	*tmp;
+
+	if (!head)
+		return ;
+	while (*head)
+	{
+		tmp = (*head)->next;
+		free(*head);
+		*head = tmp;
+	}
 }

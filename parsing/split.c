@@ -1,30 +1,40 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   split.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 18:18:15 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/05 18:18:59 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "../push_swap.h"
 
-
-char    *ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-        char    *out;
-        size_t  s_len;
-        size_t  i;
+	char	*out;
+	size_t	s_len;
+	size_t	i;
 
-        i = 0;
-        if (s == NULL)
-                return (NULL);
-        if (start >= ft_strlen(s))
-                s_len = 0;
-        else
-                s_len = ft_min(len, ft_strlen(s) - start);
-        out = malloc(s_len + 1);
-        if (!out)
-                return (NULL);
-        while (i < s_len && s[start + i])
-        {
-                out[i] = s[start + i];
-                i++;
-        }
-        out[i] = '\0';
-        return (out);
+	i = 0;
+	if (s == NULL)
+		return (NULL);
+	if (start >= ft_strlen(s))
+		s_len = 0;
+	else
+		s_len = ft_min(len, ft_strlen(s) - start);
+	out = malloc(s_len + 1);
+	if (!out)
+		return (NULL);
+	while (i < s_len && s[start + i])
+	{
+		out[i] = s[start + i];
+		i++;
+	}
+	out[i] = '\0';
+	return (out);
 }
 
 static int	ft_count_words(char *s, char c)
@@ -95,4 +105,3 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (arr);
 }
-

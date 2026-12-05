@@ -1,4 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   store_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 18:18:22 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/05 18:19:03 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../push_swap.h"
 
 static void	free_split(char **r)
 {
@@ -82,4 +94,3 @@ int	*make_the_int_tab(int *size, char **v, int ret)
 	}
 	return (tab);
 }
-

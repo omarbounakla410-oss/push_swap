@@ -1,78 +1,88 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   the_check_flags.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/05 18:19:07 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "../push_swap.h"
 
-int ft_strcmp(const char *s1, const char *s2)
+int	ft_strcmp(const char *s1, const char *s2)
 {
-    size_t i;
+	size_t	i;
 
-    i = 0;
-    while (s1[i] && s2[i] && s1[i] == s2[i])
-        i++;
-    return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	i = 0;
+	while (s1[i] && s2[i] && s1[i] == s2[i])
+		i++;
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-static int check_bench(char *c1)
+static int	check_bench(char *c1)
 {
-        return (ft_strcmp("--bench",c1));
+	return (ft_strcmp("--bench", c1));
 }
 
-static int check_flag(char *v)
+static int	check_flag(char *v)
 {
-        int i;
-        const char *s[] = { "--adaptive" , "--simple", "--medium" , "--complex" ,  NULL };
+	int			i;
+	const char	*s[];
 
-        i = 0;
-        while(s[i])
-        {
-                if(!ft_strcmp(s[i],v))
-                        return (i);
-                i++;
-        }
-        return (-1);
+	s[] = {"--adaptive", "--simple", "--medium", "--complex", NULL};
+	i = 0;
+	while (s[i])
+	{
+		if (!ft_strcmp(s[i], v))
+			return (i);
+		i++;
+	}
+	return (-1);
 }
 
-
-static void ft_fill(char *c1, char *c2 , t_flags *f , int  *count)
+static void	ft_fill(char *c1, char *c2, t_flags *f, int *count)
 {
-        if(check_flag(c1) == 0 || check_flag(c2) == 0 )
-        {
-                f->mode = ADAPTIVE;
-                (*count)++;
-        }
-        else if(check_flag(c1) == 1 || check_flag(c2) == 1 )
-        {
-                f->mode = SIMPLE;
-                 (*count)++;
-        }
-        else if(check_flag(c1) == 2 || check_flag(c2) == 2 )
-        {
-                f->mode = MEDIUM;
-                 (*count)++;
-        }
-        else if(check_flag(c1) == 3 || check_flag(c2) == 3 )
-        {
-                f->mode = COMPLEX;
-                 (*count)++;
-        }
-        if(check_bench(c1) == 0 || check_bench(c2) == 0 )
-        {
-                f->bench = 1;
-                (*count)++;
-        }
+	if (check_flag(c1) == 0 || check_flag(c2) == 0)
+	{
+		f->mode = ADAPTIVE;
+		(*count)++;
+	}
+	else if (check_flag(c1) == 1 || check_flag(c2) == 1)
+	{
+		f->mode = SIMPLE;
+		(*count)++;
+	}
+	else if (check_flag(c1) == 2 || check_flag(c2) == 2)
+	{
+		f->mode = MEDIUM;
+		(*count)++;
+	}
+	else if (check_flag(c1) == 3 || check_flag(c2) == 3)
+	{
+		f->mode = COMPLEX;
+		(*count)++;
+	}
+	if (check_bench(c1) == 0 || check_bench(c2) == 0)
+	{
+		f->bench = 1;
+		(*count)++;
+	}
 }
 
-
-int ft_flags(char *c1 , char *c2 , t_flags *f, int ac)
+int	ft_flags(char *c1, char *c2, t_flags *f, int ac)
 {
-        int count;
+	int	count;
 
-        count = 0;
-        if(is_strnum(c1) == 0 && check_bench(c1) !=0 && check_flag(c1) == -1)
-                return (-1);
-        else if(is_strnum(c1) ==  1 && ac == 2 )
-                return (0);
-        if(!ft_strcmp(c1,c2) ||  (check_flag(c1) != -1 && check_flag(c2) != -1))
-                return (-1);
-        ft_fill(c1,c2,f,&count);
-        return(count);
+	count = 0;
+	if (is_strnum(c1) == 0 && check_bench(c1) != 0 && check_flag(c1) == -1)
+		return (-1);
+	else if (is_strnum(c1) == 1 && ac == 2)
+		return (0);
+	if (!ft_strcmp(c1, c2) || (check_flag(c1) != -1 && check_flag(c2) != -1))
+		return (-1);
+	ft_fill(c1, c2, f, &count);
+	return (count);
 }

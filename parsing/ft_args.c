@@ -1,4 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_args.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 18:18:00 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/05 18:18:49 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../push_swap.h"
 
 t_node	*node_new(int value)
 {
@@ -31,22 +43,21 @@ void	ft_lstadd_back(t_node **lst, t_node *new)
 	curr->next = new;
 }
 
-
-int ft_args(t_node **a , char **v, int ret)
+int	ft_args(t_node **a, char **v, int ret)
 {
-    int i;
-    int *tab;
-    t_node *head;
-    int size;
+	int		i;
+	int		*tab;
+	t_node	*head;
+	int		size;
 
-    tab = NULL;
-    tab = make_the_int_tab(&size,v,ret);
-    head = *a;
-    if(!tab)
-        return (-1);
-    i = 0;
-    while(i < size)
-        ft_lstadd_back(a,node_new(tab[i++]));
-    free(tab);
-    return (1);
+	tab = NULL;
+	tab = make_the_int_tab(&size, v, ret);
+	head = *a;
+	if (!tab)
+		return (-1);
+	i = 0;
+	while (i < size)
+		ft_lstadd_back(a, node_new(tab[i++]));
+	free(tab);
+	return (1);
 }
