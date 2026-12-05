@@ -1,4 +1,4 @@
-#include "push_swap"
+#include "push_swap.h"
 
 
 int ft_strcmp(const char *s1, const char *s2)
@@ -32,38 +32,47 @@ static int check_flag(char *v)
 }
 
 
-
-int ft_flags(char *c1 , char *c2 , t_flags *f)
+static void ft_fill(char *c1, char *c2 , t_flags *f , int  *count)
 {
-        int count;
-
-        count = 0;
-        if(!ft_strcmp(c1,c2) ||  (check_flag(c1) != -1 && check_flag(c2) != -1) )
-                return (-1);
         if(check_flag(c1) == 0 || check_flag(c2) == 0 )
         {
                 f->mode = ADAPTIVE;
-                count++;
+                (*count)++;
         }
         else if(check_flag(c1) == 1 || check_flag(c2) == 1 )
         {
                 f->mode = SIMPLE;
-                count++;
+                 (*count)++;
         }
         else if(check_flag(c1) == 2 || check_flag(c2) == 2 )
         {
                 f->mode = MEDIUM;
-                count++;
+                 (*count)++;
         }
         else if(check_flag(c1) == 3 || check_flag(c2) == 3 )
         {
                 f->mode = COMPLEX;
-                count++;
+                 (*count)++;
         }
         if(check_bench(c1) == 0 || check_bench(c2) == 0 )
         {
                 f->bench = 1;
-                count++;
+                (*count)++;
         }
+}
+
+
+int ft_flags(char *c1 , char *c2 , t_flags *f, int ac)
+{
+        int count;
+
+        count = 0;
+        if(is_strnum(c1) == 0 && check_bench(c1) !=0 && check_flag(c1) == -1)
+                return (-1);
+        else if(is_strnum(c1) ==  1 && ac == 2 )
+                return (0);
+        if(!ft_strcmp(c1,c2) ||  (check_flag(c1) != -1 && check_flag(c2) != -1))
+                return (-1);
+        ft_fill(c1,c2,f,&count);
         return(count);
 }

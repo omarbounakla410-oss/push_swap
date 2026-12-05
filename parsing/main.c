@@ -1,0 +1,30 @@
+#include "push_swap.h"
+
+
+int	main(int ac, char **av)
+{
+	t_node	*a;
+	t_node	*b;
+	t_flags	flags;
+	t_opps	opps;
+	int		ret;
+
+	a = NULL;
+	b = NULL;
+	ret = 0;
+	if (ac < 2)
+		return (0);
+	flags.mode = ADAPTIVE;
+	flags.bench = 0;
+	ret = ft_flags(av[1], av[2], &flags);
+	if (ret == -1)
+		return (ft_error());
+	init_bench(&opps, &flags);
+	if (ft_args(&a, av, ret) == -1)
+		return (ft_error());
+	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
+		return (ft_error());
+	if (flags.bench == 1)
+		print_opps(opps);
+	return (0);
+}
