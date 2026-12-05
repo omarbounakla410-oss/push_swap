@@ -34,5 +34,7 @@ int	main(int ac, char **av)
 	init_bench(&opps);
 	if (ft_args(&a, av, ret) == -1)
 		return (ft_error());
+	printf("%d    %d\n", flags.mode,flags.bench);
 	print_list(a);
+	free(a);
 }
