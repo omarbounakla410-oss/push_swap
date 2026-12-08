@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 17:44:50 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/08 18:18:59 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,5 +60,6 @@ int	main(int ac, char **av)
 		return (ft_error());
 	if (flags.bench == 1)
 		print_opps(opps);
+
 	return (0);
 }

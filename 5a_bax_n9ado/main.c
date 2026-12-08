@@ -1,5 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+/* ===================== STRUCTS ===================== */
 
 typedef struct s_node
 {
@@ -12,44 +16,12 @@ typedef struct s_opps
         int     count;
 }       t_opps;
 
-/* ---------- operations ---------- */
+/* ===================== OPERATIONS ===================== */
 
-/* take the top of src and put it on top of dst */
-static void push(t_node **src, t_node **dst)
-{
-        t_node  *tmp;
-
-        if (!src || !*src)
-                return ;
-        tmp = *src;
-        *src = tmp->next;
-        tmp->next = *dst;
-        *dst = tmp;
-}
-
-void pa(t_node **a, t_node **b, t_opps *op)
-{
-        if (!b || !*b)
-                return ;
-        push(b, a);
-        op->count++;
-        printf("pa\n");
-}
-
-void pb(t_node **a, t_node **b, t_opps *op)
-{
-        if (!a || !*a)
-                return ;
-        push(a, b);
-        op->count++;
-        printf("pb\n");
-}
-
-/* first element becomes the last */
 void ra(t_node **a, t_opps *op)
 {
-        t_node  *first;
-        t_node  *last;
+        t_node *first;
+        t_node *last;
 
         if (!a || !*a || !(*a)->next)
                 return ;
@@ -61,93 +33,194 @@ void ra(t_node **a, t_opps *op)
                 last = last->next;
         last->next = first;
         op->count++;
-        printf("ra\n");
+        write(1, "ra\n", 3);
 }
 
-/* ---------- your code ---------- */
+void rra(t_node **a, t_opps *op)
+{
+        t_node *prev;
+        t_node *last;
+
+        if (!a || !*a || !(*a)->next)
+                return ;
+        prev = NULL;
+        last = *a;
+        while (last->next)
+        {
+                prev = last;
+                last = last->next;
+        }
+        prev->next = NULL;
+        last->next = *a;
+        *a = last;
+        op->count++;
+        write(1, "rra\n", 4);
+}
+
+void pb(t_node **a, t_node **b, t_opps *op)
+{
+        t_node *tmp;
+
+        if (!a || !*a)
+                return ;
+        tmp = *a;
+        *a = tmp->next;
+        tmp->next = *b;
+        *b = tmp;
+        op->count++;
+        write(1, "pb\n", 3);
+}
+
+void pa(t_node **a, t_node **b, t_opps *op)
+{
+        t_node *tmp;
+
+        if (!b || !*b)
+                return ;
+        tmp = *b;
+        *b = tmp->next;
+        tmp->next = *a;
+        *a = tmp;
+        op->count++;
+        write(1, "pa\n", 3);
+}
+
+int is_sorted(t_node *a)
+{
+        while (a && a->next)
+        {
+                if (a->val > a->next->val)
+                        return (0);
+                a = a->next;
+        }
+        return (1);
+}
+
+/* ===================== YOUR CODE (unchanged) ===================== */
 
 int is_empty(t_node *a)
 {
-        return (a == NULL);
+        if(!a)
+                return (1);
+        return (0);
 }
 
 int min(t_node *a)
 {
-        int     m;
+        int m;
 
         m = a->val;
-        while (a)
+        while(a)
         {
-                if (a->val < m)
+                if(a->val < m)
                         m = a->val;
                 a = a->next;
         }
         return (m);
 }
 
-int ft_simple_sort(t_node **a, t_node **b, t_opps *op)
+int list_size(t_node *list)
 {
-        int     m;
+        int     i;
+
+        if(!list)
+                return (0);
+        i = 0;
+        while(list)
+        {
+                i++;
+                list = list->next;
+        }
+        return (i);
+}
+
+int get_the_index(int a , t_node *list)
+{
+        int     i;
+
+         i = 0;
+         if(!list)
+                 return (-1);
+         while(list && list->val != a)
+         {
+                 list = list->next;
+                 i++;
+         }
+         return (i);
+}
+
+int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
+{
+        int m;
 
         if (!a || !*a)
                 return (0);
         while (!is_empty(*a))
         {
+                if (is_sorted(*a))
+                        break;
                 m = min(*a);
                 while ((*a)->val != m)
-                        ra(a, op);
-                pb(a, b, op);
+                {
+                        if(list_size(*a)/2 >= get_the_index(m,*a))
+                                ra(a,op);
+                        else
+                                rra(a,op);
+                }
+                pb(a,b,op);
         }
         while (!is_empty(*b))
-                pa(a, b, op);
+                pa(a,b,op);
         return (1);
 }
 
-/* ---------- test helpers ---------- */
+/* ===================== TEST HELPERS ===================== */
 
-static void add_back(t_node **lst, int val)
+static void add_back(t_node **head, int val)
 {
-        t_node  *new;
-        t_node  *cur;
+        t_node *new;
+        t_node *tmp;
 
         new = malloc(sizeof(t_node));
         if (!new)
                 exit(1);
         new->val = val;
         new->next = NULL;
-        if (!*lst)
+        if (!*head)
         {
-                *lst = new;
+                *head = new;
                 return ;
         }
-        cur = *lst;
-        while (cur->next)
-                cur = cur->next;
-        cur->next = new;
+        tmp = *head;
+        while (tmp->next)
+                tmp = tmp->next;
+        tmp->next = new;
 }
 
-static void print_list(const char *name, t_node *lst)
+static void print_stack(char *name, t_node *s)
 {
-        printf("%s: ", name);
-        while (lst)
+        fprintf(stderr, "%s: ", name);
+        while (s)
         {
-                printf("%d ", lst->val);
-                lst = lst->next;
+                fprintf(stderr, "%d ", s->val);
+                s = s->next;
         }
-        printf("\n");
+        fprintf(stderr, "\n");
 }
 
-static void free_list(t_node *lst)
+static void free_stack(t_node *s)
 {
-        t_node  *tmp;
+        t_node *tmp;
 
-        while (lst)
+        while (s)
         {
-                tmp = lst->next;
-                free(lst);
-                lst = tmp;
+                tmp = s->next;
+                free(s);
+                s = tmp;
         }
 }
+
+/* ===================== MAIN ===================== */
 
 int main(int argc, char **argv)
 {
@@ -158,16 +231,17 @@ int main(int argc, char **argv)
 
         a = NULL;
         b = NULL;
-        op.count = 0;
+        memset(&op, 0, sizeof(op));
         i = 1;
         while (i < argc)
                 add_back(&a, atoi(argv[i++]));
-        print_list("before", a);
+        print_stack("before ", a);
         ft_simple_sort(&a, &b, &op);
-        print_list("after ", a);
-        print_list("b     ", b);
-        printf("operations: %d\n", op.count);
-        free_list(a);
-        free_list(b);
+        print_stack("after A", a);
+        print_stack("after B", b);
+        fprintf(stderr, "moves: %d | sorted: %s | B empty: %s\n", op.count,
+                is_sorted(a) ? "YES" : "NO", b ? "NO" : "YES");
+        free_stack(a);
+        free_stack(b);
         return (0);
 }

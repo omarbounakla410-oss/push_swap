@@ -20,8 +20,36 @@ int min(t_node *a)
 	}
 	return (m);
 }
- 
-//khasna nzido 5ire wahed check dial 9bel ma tpushi l B wach dakchi  deja sorted oula la , w 3ad wach ndiro rotate oula reverse rotate
+
+int list_size(t_node *list)
+{
+	int	i;
+	
+	if(!list)
+		return (0);
+	i = 0;
+	while(list)
+	{
+		i++;
+		list = list->next;
+	}
+ 	return (i);
+}
+
+int get_the_index(int a , t_node *list)
+{
+	int	i;
+
+	 i = 0;
+	 if(!list)
+		 return (-1);
+	 while(list && list->val != a)
+	 {
+		 list = list->next;
+		 i++;
+	 }
+	 return (i);
+}
 
 int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
 {
@@ -31,9 +59,16 @@ int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
 		return (0);
 	while (!is_empty(*a))
 	{
+		if (is_sorted(*a))
+                	break;
 		m = min(*a); 
 		while ((*a)->val != m)
-			ra(a,op);
+		{	
+			if(list_size(*a)/2 >= get_the_index(m,*a))
+				ra(a,op);
+			else
+				rra(a,op);
+		}
 		pb(a,b,op);
 	}
 	while (!is_empty(*b))
