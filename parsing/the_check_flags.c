@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:19:07 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:39:21 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,13 @@ static int	check_bench(char *c1)
 static int	check_flag(char *v)
 {
 	int			i;
-	const char	*s[];
+	char		*s[5];
 
-	s[] = {"--adaptive", "--simple", "--medium", "--complex", NULL};
-	i = 0;
+	s[0] = "--adaptive";
+	s[1] = "--simple";
+	s[2] = "--medium";
+	s[3] = "--complex";
+	s[4] = NULL;
 	while (s[i])
 	{
 		if (!ft_strcmp(s[i], v))
