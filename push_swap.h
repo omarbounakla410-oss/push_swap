@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:53:40 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 18:14:34 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/08 21:43:30 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 typedef struct s_node
 {
 	int				value;
+	int				rank;
 	struct s_node	*next;
 }					t_node;
 
@@ -92,5 +93,10 @@ size_t				ft_min(size_t a, size_t b);
 int					ft_error(void);
 int					adaptive_sort(t_node **a, t_node **b, double disorder,
 						t_opps *opps);
+int	list_size(t_node *list);
+int	ft_sqrt(int n);
+int	medium_sort(t_node **a, t_node **b, t_opps *opps);
+int is_sorted(t_node *list);
+
 
 #endif

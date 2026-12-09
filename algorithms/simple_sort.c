@@ -1,78 +1,77 @@
 #include "../push_swap.h"
 
-int is_empty(t_node *a)
+int	is_empty(t_node *a)
 {
-	if(!a)
+	if (!a)
 		return (1);
 	return (0);
 }
 
-int min(t_node *a)
+int	min(t_node *a)
 {
-	int m;
+	int	m;
 
-	m = a->value;	
-	while(a)
+	m = a->value;
+	while (a)
 	{
-		if(a->value < m)
+		if (a->value < m)
 			m = a->value;
 		a = a->next;
 	}
 	return (m);
 }
 
-int list_size(t_node *list)
+int	list_size(t_node *list)
 {
 	int	i;
-	
-	if(!list)
+
+	if (!list)
 		return (0);
 	i = 0;
-	while(list)
+	while (list)
 	{
 		i++;
 		list = list->next;
 	}
- 	return (i);
+	return (i);
 }
 
-int get_the_index(int a , t_node *list)
+int	get_the_index(int a, t_node *list)
 {
 	int	i;
 
-	 i = 0;
-	 if(!list)
-		 return (-1);
-	 while(list && list->value != a)
-	 {
-		 list = list->next;
-		 i++;
-	 }
-	 return (i);
+	i = 0;
+	if (!list)
+		return (-1);
+	while (list && list->value != a)
+	{
+		list = list->next;
+		i++;
+	}
+	return (i);
 }
 
-int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
+int	ft_simple_sort(t_node **a, t_node **b, t_opps *op)
 {
-	int m;
+	int	m;
 
 	if (!a || !*a)
 		return (0);
 	while (!is_empty(*a))
 	{
 		if (is_sorted(*a))
-                	break;
-		m = min(*a); 
+			break ;
+		m = min(*a);
 		while ((*a)->value != m)
-		{	
-			if(list_size(*a)/2 >= get_the_index(m,*a))
-				ra(a,op);
+		{
+			if (list_size(*a) / 2 >= get_the_index(m, *a))
+				ra(a, op);
 			else
-				rra(a,op);
+				rra(a, op);
 		}
-		pb(a,b,op);
+		pb(a, b, op);
 	}
 	while (!is_empty(*b))
-		pa(a,b,op);
+		pa(a, b, op);
 	return (1);
 }
-	
