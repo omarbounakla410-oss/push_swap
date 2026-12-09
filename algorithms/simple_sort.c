@@ -11,11 +11,11 @@ int min(t_node *a)
 {
 	int m;
 
-	m = a->val;	
+	m = a->value;	
 	while(a)
 	{
-		if(a->val < m)
-			m = a->val;
+		if(a->value < m)
+			m = a->value;
 		a = a->next;
 	}
 	return (m);
@@ -43,7 +43,7 @@ int get_the_index(int a , t_node *list)
 	 i = 0;
 	 if(!list)
 		 return (-1);
-	 while(list && list->val != a)
+	 while(list && list->value != a)
 	 {
 		 list = list->next;
 		 i++;
@@ -62,7 +62,7 @@ int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
 		if (is_sorted(*a))
                 	break;
 		m = min(*a); 
-		while ((*a)->val != m)
+		while ((*a)->value != m)
 		{	
 			if (list_size(*a)/2 >= get_the_index(m,*a))
 			
