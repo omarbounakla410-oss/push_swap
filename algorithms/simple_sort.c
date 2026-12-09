@@ -64,15 +64,20 @@ int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
 		m = min(*a); 
 		while ((*a)->val != m)
 		{	
-			if(list_size(*a)/2 >= get_the_index(m,*a))
-				ra(a,op);
+			if (list_size(*a)/2 >= get_the_index(m,*a))
+			
+				if (ra(a,op) == -1)
+					return (-1);
 			else
-				rra(a,op);
+				if (rra(a,op) == -1)
+					return (-1);
 		}
-		pb(a,b,op);
+		if(pb(a,b,op) == -1)
+			return (-1);
 	}
 	while (!is_empty(*b))
-		pa(a,b,op);
+		if(pa(a,b,op) == -1)
+			return (-1);
 	return (1);
 }
 	

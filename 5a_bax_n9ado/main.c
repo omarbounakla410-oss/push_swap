@@ -157,8 +157,7 @@ int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
                 return (0);
         while (!is_empty(*a))
         {
-                if (is_sorted(*a))
-                        break;
+                
                 m = min(*a);
                 while ((*a)->val != m)
                 {
@@ -167,6 +166,8 @@ int ft_simple_sort(t_node **a ,t_node **b , t_opps *op)
                         else
                                 rra(a,op);
                 }
+		 if (is_sorted(*a))
+                        break;
                 pb(a,b,op);
         }
         while (!is_empty(*b))

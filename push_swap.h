@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:53:40 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 18:14:34 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/08 21:41:15 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <limits.h>
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_node
 {

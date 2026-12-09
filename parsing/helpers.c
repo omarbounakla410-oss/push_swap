@@ -6,25 +6,11 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:04 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:24:35 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/08 21:40:44 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-void	ft_bzero(void *s, size_t n)
-{
-	char	*p;
-	size_t	i;
-
-	i = 0;
-	p = (char *)s;
-	while (i < n)
-	{
-		p[i] = 0;
-		i++;
-	}
-}
 
 int	ft_error(void)
 {
@@ -32,9 +18,22 @@ int	ft_error(void)
 	return (0);
 }
 
-void	init_bench(t_opps *op)
+void    init_bench(t_opps *opps, t_flags *flags)
 {
-	ft_bzero(op, sizeof(t_opps));
+    opps->sa = 0;
+    opps->sb = 0;
+    opps->ss = 0;
+    opps->pa = 0;
+    opps->pb = 0;
+    opps->ra = 0;
+    opps->rb = 0;
+    opps->rr = 0;
+    opps->rra = 0;
+    opps->rrb = 0;
+    opps->rrr = 0;
+    opps->count = 0;
+    opps->mode = flags->mode;
+    opps->disorder = 0;
 }
 
 size_t	ft_strlen(const char *s)
