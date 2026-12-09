@@ -5,12 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 12:53:40 by mlrhali           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/08 21:41:15 by obounakl         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/08 21:43:30 by mlrhali          ###   ########.fr       */
->>>>>>> f0afb4f5545537e41cb78ed458e25497aee799c7
+/*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
+/*   Updated: 2026/12/09 10:51:25 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +98,9 @@ int	list_size(t_node *list);
 int	ft_sqrt(int n);
 int	medium_sort(t_node **a, t_node **b, t_opps *opps);
 int is_sorted(t_node *list);
+int	simple_sort(t_node **a, t_node **b, t_opps *op);
+int check_duplicates(t_node *list);
+double	compute_disorder(t_node *list);
 
 
 #endif

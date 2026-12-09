@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:15:39 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/08 21:26:43 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:24:49 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	ft_sqrt(int n)
 {

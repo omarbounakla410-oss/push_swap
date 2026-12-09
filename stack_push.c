@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:49:15 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 13:12:53 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:26:38 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	stack_push(t_node **dst, t_node **src)
 {

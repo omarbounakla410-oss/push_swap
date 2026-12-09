@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:25:31 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 12:49:01 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:26:41 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	stack_reverse_rotate(t_node **stack)
 {

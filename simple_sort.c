@@ -1,4 +1,4 @@
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	is_empty(t_node *a)
 {
@@ -51,12 +51,12 @@ int	get_the_index(int a, t_node *list)
 	return (i);
 }
 
-int	ft_simple_sort(t_node **a, t_node **b, t_opps *op)
+int	simple_sort(t_node **a, t_node **b, t_opps *op)
 {
 	int	m;
 
 	if (!a || !*a)
-		return (0);
+		return (-1);
 	while (!is_empty(*a))
 	{
 		if (is_sorted(*a))
@@ -65,12 +65,13 @@ int	ft_simple_sort(t_node **a, t_node **b, t_opps *op)
 		while ((*a)->value != m)
 		{	
 			if (list_size(*a)/2 >= get_the_index(m,*a))
-			
-				if (ra(a,op) == -1)
+			{
+					if (ra(a,op) == -1)
 					return (-1);
-			else
+			}else{
 				if (rra(a,op) == -1)
 					return (-1);
+			}
 		}
 		if(pb(a,b,op) == -1)
 			return (-1);
@@ -78,4 +79,5 @@ int	ft_simple_sort(t_node **a, t_node **b, t_opps *op)
 	while (!is_empty(*b))
 		if(pa(a,b,op) == -1)
 			return (-1);
+	return (1);
 }

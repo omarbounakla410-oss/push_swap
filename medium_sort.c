@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:21 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/08 22:08:03 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:24:51 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void	assign_ranks(t_node *stack)
 {

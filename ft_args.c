@@ -3,28 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_args.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:00 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:18:49 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:37:06 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
-t_node	*node_new(int value)
-{
-	t_node	*node;
-
-	node = malloc(sizeof(t_node));
-	if (node == NULL)
-	{
-		return (NULL);
-	}
-	node->value = value;
-	node->next = NULL;
-	return (node);
-}
 
 void	ft_lstadd_back(t_node **lst, t_node *new)
 {

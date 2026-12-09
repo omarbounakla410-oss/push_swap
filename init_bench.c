@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 12:40:25 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 12:53:24 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:24:38 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void    init_bench(t_opps *opps, t_flags *flags)
 {

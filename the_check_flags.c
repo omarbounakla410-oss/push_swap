@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   the_check_flags.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/05 18:39:21 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:34:54 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	ft_strcmp(const char *s1, const char *s2)
 {
@@ -32,6 +32,7 @@ static int	check_flag(char *v)
 	int			i;
 	char		*s[5];
 
+	i = 0;
 	s[0] = "--adaptive";
 	s[1] = "--simple";
 	s[2] = "--medium";

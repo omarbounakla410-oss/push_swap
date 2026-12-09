@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:18:55 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 17:38:27 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:24:22 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 double	compute_disorder(t_node *list)
 {

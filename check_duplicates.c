@@ -6,11 +6,11 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:38:55 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/05 17:49:27 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:24:19 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int check_duplicates(t_node *list)
 {
