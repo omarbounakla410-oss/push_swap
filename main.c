@@ -60,6 +60,5 @@ int	main(int ac, char **av)
 		return (ft_error());
 	if (flags.bench == 1)
 		print_opps(opps);
-
 	return (0);
 }
