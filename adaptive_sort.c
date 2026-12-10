@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:51:12 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:30:31 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:25:25 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ int	adaptive_sort(t_node **a, t_node **b, double disorder, t_opps *opps)
 	{
 		opps->mode = MEDIUM;
 		return (medium_sort(a, b, opps));
-	}
-	// opps->mode = COMPLEX;
-	// return (complex_sort(a, b, opps));
+	}else
+		opps->mode = COMPLEX;
+			return (write(1," THE COMPLEX ALGO IS NOT AVAILABLE",34));
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_args.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:00 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/09 10:37:06 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:11:07 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,10 @@ int	ft_args(t_node **a, char **v, int ret)
 {
 	int		i;
 	int		*tab;
-	t_node	*head;
 	int		size;
 
 	tab = NULL;
 	tab = make_the_int_tab(&size, v, ret);
-	head = *a;
 	if (!tab)
 		return (-1);
 	i = 0;
