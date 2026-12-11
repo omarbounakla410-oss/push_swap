@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:14:38 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 13:17:55 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,13 +94,13 @@ size_t				ft_min(size_t a, size_t b);
 int					ft_error(void);
 int					adaptive_sort(t_node **a, t_node **b, double disorder,
 						t_opps *opps);
-int					list_size(t_node *list);
-int					ft_sqrt(int n);
-int					medium_sort(t_node **a, t_node **b, t_opps *opps);
-int					is_sorted(t_node *list);
-int					simple_sort(t_node **a, t_node **b, t_opps *op);
-int					check_duplicates(t_node *list);
-double				compute_disorder(t_node *list);
-void	assign_ranks(t_node *stack);
+int	list_size(t_node *list);
+int	ft_sqrt(int n);
+int	medium_sort(t_node **a, t_node **b, t_opps *opps);
+int is_sorted(t_node *list);
+int	simple_sort(t_node **a, t_node **b, t_opps *op);
+int check_duplicates(t_node *list);
+double	compute_disorder(t_node *list);
+
 
 #endif

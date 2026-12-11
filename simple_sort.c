@@ -59,8 +59,6 @@ int	simple_sort(t_node **a, t_node **b, t_opps *op)
 		return (-1);
 	while (!is_empty(*a))
 	{
-		if (is_sorted(*a))
-			break ;
 		m = min(*a);
 		while ((*a)->value != m)
 		{
