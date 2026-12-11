@@ -37,3 +37,6 @@ all : $(NAME)
 
 $(NAME) : $(SRCS) $(HEADER)
 	$(CC) $(CFLAGS) $(SRCS) -o $(NAME)
+
+fclean : 
+	rm -rf $(NAME)
