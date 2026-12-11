@@ -12,16 +12,16 @@
 
 #include "push_swap.h"
 
-int is_sorted(t_node *list)
+int	is_sorted(t_node *list)
 {
-    t_node *curr;
+	t_node	*curr;
 
-    curr = list;
-    while (curr && curr->next)
-    {
-        if (curr->value > curr->next->value)
-            return (0);
-        curr = curr->next;
-    }
-    return (1);
+	curr = list;
+	while (curr && curr->next)
+	{
+		if (curr->value > curr->next->value)
+			return (0);
+		curr = curr->next;
+	}
+	return (1);
 }

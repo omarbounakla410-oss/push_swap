@@ -63,21 +63,23 @@ int	simple_sort(t_node **a, t_node **b, t_opps *op)
 			break ;
 		m = min(*a);
 		while ((*a)->value != m)
-		{	
-			if (list_size(*a)/2 >= get_the_index(m,*a))
+		{
+			if (list_size(*a) / 2 >= get_the_index(m, *a))
 			{
-					if (ra(a,op) == -1)
+				if (ra(a, op) == -1)
 					return (-1);
-			}else{
-				if (rra(a,op) == -1)
+			}
+			else
+			{
+				if (rra(a, op) == -1)
 					return (-1);
 			}
 		}
-		if(pb(a,b,op) == -1)
+		if (pb(a, b, op) == -1)
 			return (-1);
 	}
 	while (!is_empty(*b))
-		if(pa(a,b,op) == -1)
+		if (pa(a, b, op) == -1)
 			return (-1);
 	return (1);
 }

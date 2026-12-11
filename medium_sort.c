@@ -35,13 +35,14 @@ void	assign_ranks(t_node *stack)
 void	push_chunks(t_node **a, t_node **b, t_opps *opps, int c_size)
 {
 	int	pushed;
-	int n;
+	int	n;
+
 	pushed = 0;
 	n = list_size(*a);
 	while (*a)
 	{
-		if (is_sorted(*a)  && (*a)->rank == n - list_size(*a))
-			break;
+		if (is_sorted(*a) && (*a)->rank == n - list_size(*a))
+			break ;
 		if ((*a)->rank <= pushed + c_size)
 		{
 			pb(a, b, opps);
@@ -99,5 +100,5 @@ int	medium_sort(t_node **a, t_node **b, t_opps *opps)
 	chunk_size = ft_sqrt(n);
 	push_chunks(a, b, opps, chunk_size);
 	push_back_a(a, b, opps);
-    return (1);
+	return (1);
 }

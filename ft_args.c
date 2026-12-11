@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-
 void	ft_lstadd_back(t_node **lst, t_node *new)
 {
 	t_node	*curr;

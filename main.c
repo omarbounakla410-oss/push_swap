@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 #include <stdio.h>
 
 int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
@@ -37,7 +36,7 @@ int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 	return (1);
 }
 
-void display_list(t_node *stack)
+void	display_list(t_node *stack)
 {
 	while (stack)
 	{

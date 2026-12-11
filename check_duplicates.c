@@ -12,22 +12,22 @@
 
 #include "push_swap.h"
 
-int check_duplicates(t_node *list)
+int	check_duplicates(t_node *list)
 {
-    t_node *curr1; 
-    t_node *curr2;
+	t_node	*curr1;
+	t_node	*curr2;
 
-    curr1 = list;
-    while (curr1)
-    {
-        curr2 = curr1->next;
-        while (curr2)
-        {
-            if (curr1->value == curr2->value)
-                return (1);
-            curr2 = curr2->next;
-        }
-        curr1 = curr1->next;
-    }
-    return (0);
+	curr1 = list;
+	while (curr1)
+	{
+		curr2 = curr1->next;
+		while (curr2)
+		{
+			if (curr1->value == curr2->value)
+				return (1);
+			curr2 = curr2->next;
+		}
+		curr1 = curr1->next;
+	}
+	return (0);
 }

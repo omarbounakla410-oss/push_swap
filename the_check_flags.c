@@ -29,8 +29,8 @@ static int	check_bench(char *c1)
 
 static int	check_flag(char *v)
 {
-	int			i;
-	char		*s[5];
+	int		i;
+	char	*s[5];
 
 	i = 0;
 	s[0] = "--adaptive";

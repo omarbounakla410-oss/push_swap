@@ -12,20 +12,20 @@
 
 #include "push_swap.h"
 
-void    init_bench(t_opps *opps, t_flags *flags)
+void	init_bench(t_opps *opps, t_flags *flags)
 {
-    opps->sa = 0;
-    opps->sb = 0;
-    opps->ss = 0;
-    opps->pa = 0;
-    opps->pb = 0;
-    opps->ra = 0;
-    opps->rb = 0;
-    opps->rr = 0;
-    opps->rra = 0;
-    opps->rrb = 0;
-    opps->rrr = 0;
-    opps->count = 0;
-    opps->mode = flags->mode;
-    opps->disorder = 0;
+	opps->sa = 0;
+	opps->sb = 0;
+	opps->ss = 0;
+	opps->pa = 0;
+	opps->pb = 0;
+	opps->ra = 0;
+	opps->rb = 0;
+	opps->rr = 0;
+	opps->rra = 0;
+	opps->rrb = 0;
+	opps->rrr = 0;
+	opps->count = 0;
+	opps->mode = flags->mode;
+	opps->disorder = 0;
 }
