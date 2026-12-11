@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:13:10 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:15:26 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 13:31:11 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,19 @@ void	assign_ranks(t_node *stack)
 		}
 		curr1 = curr1->next;
 	}
+}
+
+int	list_size(t_node *list)
+{
+	int i;
+
+	if (!list)
+		return (0);
+	i = 0;
+	while (list)
+	{
+		i++;
+		list = list->next;
+	}
+	return (i);
 }

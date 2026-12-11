@@ -21,21 +21,6 @@ int	min(t_node *a)
 	return (m);
 }
 
-int	list_size(t_node *list)
-{
-	int	i;
-
-	if (!list)
-		return (0);
-	i = 0;
-	while (list)
-	{
-		i++;
-		list = list->next;
-	}
-	return (i);
-}
-
 int	get_the_index(int a, t_node *list)
 {
 	int	i;

@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:57:44 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 13:58:38 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 		return (simple_sort(a, b, opps));
 	else if (mode == MEDIUM)
 		return (medium_sort(a, b, opps));
-	// else if (mode == COMPLEX)
-	// 	return (complex_sort(a, b, opps));
+	else if (mode == COMPLEX)
+		return (complex_sort(a, b, opps));
 	return (1);
 }
 

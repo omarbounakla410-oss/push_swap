@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:25:31 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:26:41 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 14:14:12 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,10 @@ int	stack_reverse_rotate(t_node **stack)
 	t_node	*curr;
 	t_node	*prev;
 
-	if (!stack || !(*stack) || !(*stack)->next)
+	if (!stack)
 		return (-1);
+	if (!*stack || !(*stack)->next)
+		return (0);
 	curr = *stack;
 	prev = NULL;
 	while (curr->next)

@@ -31,7 +31,8 @@ stack_rotate.c \
 stack_swap.c \
 store_args.c \
 the_check_flags.c \
-helpers_sort.c
+helpers_sort.c \
+complex_sort2.c
 
 
 all : $(NAME)

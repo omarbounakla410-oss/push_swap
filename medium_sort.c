@@ -12,7 +12,6 @@
 
 #include "push_swap.h"
 
-
 void	push_chunks(t_node **a, t_node **b, t_opps *opps, int c_size)
 {
 	int	pushed;

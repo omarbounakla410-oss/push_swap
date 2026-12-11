@@ -31,9 +31,9 @@ void	ft_lstadd_back(t_node **lst, t_node *new)
 
 int	ft_args(t_node **a, char **v, int ret)
 {
-	int		i;
-	int		*tab;
-	int		size;
+	int	i;
+	int	*tab;
+	int	size;
 
 	tab = NULL;
 	tab = make_the_int_tab(&size, v, ret);
