@@ -30,7 +30,8 @@ stack_reverse_rotate.c \
 stack_rotate.c \
 stack_swap.c \
 store_args.c \
-the_check_flags.c 
+the_check_flags.c \
+helpers_sort.c
 
 
 all : $(NAME)

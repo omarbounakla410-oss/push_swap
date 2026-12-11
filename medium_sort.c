@@ -6,31 +6,12 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:21 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:24:51 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 13:12:54 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	assign_ranks(t_node *stack)
-{
-	t_node	*curr1;
-	t_node	*curr2;
-
-	curr1 = stack;
-	while (curr1)
-	{
-		curr1->rank = 0;
-		curr2 = stack;
-		while (curr2)
-		{
-			if (curr2->value < curr1->value)
-				curr1->rank++;
-			curr2 = curr2->next;
-		}
-		curr1 = curr1->next;
-	}
-}
 
 void	push_chunks(t_node **a, t_node **b, t_opps *opps, int c_size)
 {
