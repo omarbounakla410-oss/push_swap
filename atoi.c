@@ -6,17 +6,22 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:17:38 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/11 14:16:12 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 14:20:20 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
 
 int	is_strnum(char *c)
 {
 	int	i;
 
 	i = 0;
+	if (c[i] == '-' || c[i] == '+')
+		i++;
+	if (!c[i])
+		return (0);
 	while (c[i])
 	{
 		if (c[i] < '0' || c[i] > '9')

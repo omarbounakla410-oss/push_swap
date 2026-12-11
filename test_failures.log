@@ -1,0 +1,335 @@
+FAILED: Makefile has rules $(NAME) all clean fclean re
+  reason: missing rule(s): clean re 
+  cmd: grep Makefile
+
+FAILED: norminette
+  reason: main.c: Error! Error: WRONG_SCOPE_COMMENT  (line:  45, col:   9):	[95mComment is invalid in this scope[0m Error: WRONG_SCOPE_COMMENT  (line:  73, col:   5):	[95mComment is invalid in this scope[0m 
+  cmd: norminette
+
+FAILED (bulk): all invalid inputs combined with --simple
+  case: --simple --5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --simple --5 
+
+FAILED (bulk): all invalid inputs combined with --simple
+  case: --simple ++5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --simple ++5 
+
+FAILED (bulk): all invalid inputs combined with --simple
+  case: --simple +-1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --simple +-1 
+
+FAILED (bulk): all invalid inputs combined with --simple
+  case: --simple -+1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --simple -+1 
+
+FAILED: all invalid inputs combined with --simple (4/62 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): all invalid inputs combined with --medium
+  case: --medium --5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --medium --5 
+
+FAILED (bulk): all invalid inputs combined with --medium
+  case: --medium ++5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --medium ++5 
+
+FAILED (bulk): all invalid inputs combined with --medium
+  case: --medium +-1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --medium +-1 
+
+FAILED (bulk): all invalid inputs combined with --medium
+  case: --medium -+1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --medium -+1 
+
+FAILED: all invalid inputs combined with --medium (4/62 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): all invalid inputs combined with --complex
+  case: --complex --5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --complex --5 
+
+FAILED (bulk): all invalid inputs combined with --complex
+  case: --complex ++5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --complex ++5 
+
+FAILED (bulk): all invalid inputs combined with --complex
+  case: --complex +-1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --complex +-1 
+
+FAILED (bulk): all invalid inputs combined with --complex
+  case: --complex -+1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --complex -+1 
+
+FAILED: all invalid inputs combined with --complex (4/62 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): all invalid inputs combined with --adaptive
+  case: --adaptive --5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --adaptive --5 
+
+FAILED (bulk): all invalid inputs combined with --adaptive
+  case: --adaptive ++5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --adaptive ++5 
+
+FAILED (bulk): all invalid inputs combined with --adaptive
+  case: --adaptive +-1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --adaptive +-1 
+
+FAILED (bulk): all invalid inputs combined with --adaptive
+  case: --adaptive -+1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --adaptive -+1 
+
+FAILED: all invalid inputs combined with --adaptive (4/62 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): all invalid inputs combined with --bench
+  case: --bench --5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --bench --5 
+
+FAILED (bulk): all invalid inputs combined with --bench
+  case: --bench ++5 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --bench ++5 
+
+FAILED (bulk): all invalid inputs combined with --bench
+  case: --bench +-1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --bench +-1 
+
+FAILED (bulk): all invalid inputs combined with --bench
+  case: --bench -+1 
+  reason: stderr must be exactly 'Error' + newline, got: ''
+  cmd: ./push_swap --bench -+1 
+
+FAILED: all invalid inputs combined with --bench (4/62 failed)
+  reason: 
+  cmd: 
+
+FAILED: '--simple' alone must not crash (nothing or Error)
+  reason: CRASH: killed by signal 11 (SEGV)
+  cmd: ./push_swap --simple
+
+FAILED: '--bench' alone must not crash
+  reason: CRASH: killed by signal 11 (SEGV)
+  cmd: ./push_swap --bench
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -242 576 -891 -705 -574
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -242 576 -891 -705 -574
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -792 -516 916 996 -599 -921 -980 -364 545 -578 -405 -560 -149 773 200 -600 666 86 -133 330 -254 793 -9 501 -39 493 -584 -914 834 -529 420 -596 140 -331 -579 801 248 181 -308 -660 -209 209 -472 641 -469 -679 -635 -356 240 225 486 -572 -716 439 -840 967 212 -867 -528 390 770 -675 499 -269 982 625 -58 -430 -181 866 -253 -960 -515 -549 490
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 ...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 42 45 -33 51 54 57 60
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: 3 1 2
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  3 1 2
+
+FAILED: --bench <default> : disorder, strategy, complexity, totals, per-op counts (7/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -242 576 -891 -705 -574
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -242 576 -891 -705 -574
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -792 -516 916 996 -599 -921 -980 -364 545 -578 -405 -560 -149 773 200 -600 666 86 -133 330 -254 793 -9 501 -39 493 -584 -914 834 -529 420 -596 140 -331 -579 801 248 181 -308 -660 -209 209 -472 641 -469 -679 -635 -356 240 225 486 -572 -716 439 -840 967 212 -867 -528 390 770 -675 499 -269 982 625 -58 -430 -181 866 -253 -960 -515 -549 490
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 ...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 42 45 -33 51 54 57 60
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: 3 1 2
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple 3 1 2
+
+FAILED: --bench --simple : disorder, strategy, complexity, totals, per-op counts (7/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -242 576 -891 -705 -574
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -242 576 -891 -705 -574
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -792 -516 916 996 -599 -921 -980 -364 545 -578 -405 -560 -149 773 200 -600 666 86 -133 330 -254 793 -9 501 -39 493 -584 -914 834 -529 420 -596 140 -331 -579 801 248 181 -308 -660 -209 209 -472 641 -469 -679 -635 -356 240 225 486 -572 -716 439 -840 967 212 -867 -528 390 770 -675 499 -269 982 625 -58 -430 -181 866 -253 -960 -515 -549 490
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 ...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 42 45 -33 51 54 57 60
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: 3 1 2
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium 3 1 2
+
+FAILED: --bench --medium : disorder, strategy, complexity, totals, per-op counts (7/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -242 576 -891 -705 -574
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -242 576 -891 -705 -574
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -792 -516 916 996 -599 -921 -980 -364 545 -578 -405 -560 -149 773 200 -600 666 86 -133 330 -254 793 -9 501 -39 493 -584 -914 834 -529 420 -596 140 -331 -579 801 248 181 -308 -660 -209 209 -472 641 -469 -679 -635 -356 240 225 486 -572 -716 439 -840 967 212 -867 -528 390 770 -675 499 -269 982 625 -58 -430 -181 866 -253 -960 -515 -549 490
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 ...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 42 45 -33 51 54 57 60
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: 3 1 2
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex 3 1 2
+
+FAILED: --bench --complex : disorder, strategy, complexity, totals, per-op counts (7/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -242 576 -891 -705 -574
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -242 576 -891 -705 -574
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -160 -454 598 -569 56 445 -798 879 983 -74 363 280 887 956 -333 -753 -742 -550 728 618
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -242 97 -471 -6 816 -944 -103 708 -913 485 642 -876 -232 245 418 -449 720 -238 771 273 129 -745 219 654 -728 -792 -516 916 996 -599 -921 -980 -364 545 -578 -405 -560 -149 773 200 -600 666 86 -133 330 -254 793 -9 501 -39 493 -584 -914 834 -529 420 -596 140 -331 -579 801 248 181 -308 -660 -209 209 -472 641 -469 -679 -635 -356 240 225 486 -572 -716 439 -840 967 212 -867 -528 390 770 -675 499 -269 982 625 -58 -430 -181 866 -253 -960 -515 -549 490
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive 45 42 39 36 33 30 27 24 21 18 15 12 9 6 3 0 -3 -6 -9 -12 -15 -18 -21 -24 -27 -30 -33 -36 -39 -42
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 ...
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -57 18 -51 -48 -45 -42 -39 -36 48 -30 -27 -24 -21 -18 -15 -12 -9 -6 -3 0 3 6 9 12 15 -54 21 24 27 30 33 36 39 42 45 -33 51 54 57 60
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: 3 1 2
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive 3 1 2
+
+FAILED: --bench --adaptive : disorder, strategy, complexity, totals, per-op counts (7/7 failed)
+  reason: 
+  cmd: 
+
+FAILED: --bench on sorted input still prints the report
+  reason: stderr is empty
+  cmd: ./push_swap --bench 1 2 3
+
