@@ -59,20 +59,18 @@ int	simple_sort(t_node **a, t_node **b, t_opps *op)
 		return (-1);
 	while (!is_empty(*a))
 	{
-		if (is_sorted(*a))
-			break ;
 		m = min(*a);
 		while ((*a)->value != m)
 		{	
 			if (list_size(*a)/2 >= get_the_index(m,*a))
 			{
 					if (ra(a,op) == -1)
+						return (-1);
+			}else if (rra(a,op) == -1)
 					return (-1);
-			}else{
-				if (rra(a,op) == -1)
-					return (-1);
-			}
 		}
+		if (is_sorted(*a))
+			break ;
 		if(pb(a,b,op) == -1)
 			return (-1);
 	}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:51:25 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/11 10:17:33 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ int is_sorted(t_node *list);
 int	simple_sort(t_node **a, t_node **b, t_opps *op);
 int check_duplicates(t_node *list);
 double	compute_disorder(t_node *list);
+int	is_empty(t_node *a);
 
 
 #endif
