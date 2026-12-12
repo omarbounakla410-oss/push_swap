@@ -53,11 +53,11 @@ int	simple_sort(t_node **a, t_node **b, t_opps *op)
 					return (-1);
 			}
 			else
-			{
 				if (rra(a, op) == -1)
 					return (-1);
-			}
 		}
+		if(is_sorted(*a))
+			break;
 		if (pb(a, b, op) == -1)
 			return (-1);
 	}

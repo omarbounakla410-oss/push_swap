@@ -3,7 +3,7 @@ FAILED: Makefile has rules $(NAME) all clean fclean re
   cmd: grep Makefile
 
 FAILED: norminette
-  reason: main.c: Error! Error: WRONG_SCOPE_COMMENT  (line:  45, col:   9):	[95mComment is invalid in this scope[0m Error: WRONG_SCOPE_COMMENT  (line:  73, col:   5):	[95mComment is invalid in this scope[0m 
+  reason: atoi.c: Error! Error: CONSECUTIVE_NEWLINES (line:  15, col:   1):	Consecutive newlines complex_sort.c: Error! 
   cmd: norminette
 
 FAILED (bulk): all invalid inputs combined with --simple

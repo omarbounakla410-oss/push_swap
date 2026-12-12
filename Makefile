@@ -42,3 +42,4 @@ $(NAME) : $(SRCS) $(HEADER)
 
 fclean : 
 	rm -rf $(NAME)
+re : fclean all
