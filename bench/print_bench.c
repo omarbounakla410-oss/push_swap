@@ -26,28 +26,26 @@ void	ft_putnbr_fd(int n, int fd)
 	}
 }
 
-void ft_putchar(char c,int fd)
+void	ft_putchar(char c, int fd)
 {
-    write(fd,&c,1);
-}
-void print_bench(t_opps opps)
-{
- 
-    int i ;
-
-    i = (int)(opps.disorder * 10000);
-    ft_putstr_fd("[bench] disorder:  ",2);
-    ft_putnbr_fd(i/100,2);
-    ft_putstr_fd(",",2);
-    ft_putchar((i%100)/10 + '0',2);
-    ft_putchar((i%100)%10 + '0',2);
-	ft_putstr_fd("%\n",2);
-    print_strategy(opps);
-    ft_putstr_fd("[bench] total_ops : ",2);
-    ft_putnbr_fd(opps.count,2);
-    ft_putstr_fd("\n",2);
-    print_opps(opps);
-    print_opps2(opps);
+	write(fd, &c, 1);
 }
 
+void	print_bench(t_opps opps)
+{
+	int	i;
 
+	i = (int)(opps.disorder * 10000);
+	ft_putstr_fd("[bench] disorder:  ", 2);
+	ft_putnbr_fd(i / 100, 2);
+	ft_putstr_fd(",", 2);
+	ft_putchar((i % 100) / 10 + '0', 2);
+	ft_putchar((i % 100) % 10 + '0', 2);
+	ft_putstr_fd("%\n", 2);
+	print_strategy(opps);
+	ft_putstr_fd("[bench] total_ops : ", 2);
+	ft_putnbr_fd(opps.count, 2);
+	ft_putstr_fd("\n", 2);
+	print_opps(opps);
+	print_opps2(opps);
+}

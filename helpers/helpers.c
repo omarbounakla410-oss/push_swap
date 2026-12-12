@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:04 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/12 12:16:57 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:15:58 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_error(void)
 {
 	ft_putstr_fd("Error\n", 2);
-	return (0);
+	exit(0);
 }
 
 size_t	ft_strlen(const char *s)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   the_check_flags.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/12 15:47:19 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:58:12 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,12 +83,12 @@ int	ft_flags(char *c1, char *c2, t_flags *f, int ac)
 	count = 0;
 	if (is_strnum(c1) == 0 && check_bench(c1) != 0 && check_flag(c1) == -1)
 		return (-1);
-	else if (((check_flag(c1) || check_bench(c1)) && ac == 2 ))
+	else if (((check_flag(c1) || check_bench(c1)) && ac == 2))
 		exit(1);
-	else if (ac == 3 && (check_flag(c1) || check_bench(c1)) &&
-				(check_flag(c2) || check_bench(c2)) )
+	else if (ac == 3 && (check_flag(c1) || check_bench(c1)) && (check_flag(c2)
+				|| check_bench(c2)))
 		exit(1);
-	else if ((is_strnum(c1) == 1 && ac == 2 ))
+	else if ((is_strnum(c1) == 1 && ac == 2))
 		return (0);
 	if (!ft_strcmp(c1, c2) || (check_flag(c1) != -1 && check_flag(c2) != -1))
 		return (-1);

@@ -3,19 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 13:59:52 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:02:05 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-int	get_bit(int num, int k)
-{
-	return ((num >> k) & 1);
-}
 
 int	get_max_bit(t_node *a)
 {
