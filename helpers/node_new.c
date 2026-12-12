@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   node_new.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:46:24 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:24:54 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:51:17 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_node	*node_new(int value)
 {

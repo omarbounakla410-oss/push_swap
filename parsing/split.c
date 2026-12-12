@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:15 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/09 10:26:34 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:51:59 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {

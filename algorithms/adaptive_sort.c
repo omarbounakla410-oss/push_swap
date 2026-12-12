@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:51:12 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:59:41 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:49:49 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	adaptive_sort(t_node **a, t_node **b, double disorder, t_opps *opps)
 {

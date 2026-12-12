@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ra_rb_rr.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:35:57 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:26:21 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:51:27 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	ra(t_node **a, t_opps *opps)
 {

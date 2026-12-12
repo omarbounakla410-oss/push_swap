@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 21:15:39 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/09 10:24:49 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:50:27 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	ft_sqrt(int n)
 {

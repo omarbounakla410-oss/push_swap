@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:56:39 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 14:07:19 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,4 +104,11 @@ double				compute_disorder(t_node *list);
 void				assign_ranks(t_node *stack);
 int					list_size(t_node *list);
 int					complex_sort(t_node **a, t_node **b, t_opps *opps);
+void				print_strategy(t_opps opps);
+void				ft_putnbr_fd(int n, int fd);
+void				print_opps(t_opps opps);
+void				print_opps2(t_opps opps);
+int					ft_putstr_fd(char *s, int fd);
+void				print_bench(t_opps opps);
+void				free_list(t_node **head);
 #endif

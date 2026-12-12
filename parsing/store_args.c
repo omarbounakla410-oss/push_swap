@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   store_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:22 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/09 10:26:46 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:52:03 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static void	free_split(char **r)
 {

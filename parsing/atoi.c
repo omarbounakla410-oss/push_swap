@@ -6,11 +6,11 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:17:38 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/12 10:50:23 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:51:53 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 
 int	is_strnum(char *c)

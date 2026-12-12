@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:58:38 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 15:47:47 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	main(int ac, char **av)
 		return (ft_error());
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
 		return (ft_error());
-	// if (flags.bench == 1)
-	// 	print_opps(&opps);
-	return (0);
+	if (flags.bench == 1)
+		print_bench(opps);
+	free_list(&a);
 }

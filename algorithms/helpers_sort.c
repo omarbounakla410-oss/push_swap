@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   helpers_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:13:10 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:31:11 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 15:40:33 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	assign_ranks(t_node *stack)
 {
@@ -34,7 +34,7 @@ void	assign_ranks(t_node *stack)
 
 int	list_size(t_node *list)
 {
-	int i;
+	int	i;
 
 	if (!list)
 		return (0);

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:30:21 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/11 13:12:54 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/12 13:50:30 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	push_chunks(t_node **a, t_node **b, t_opps *opps, int c_size)
 {

@@ -1,4 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 14:09:37 by obounakl          #+#    #+#             */
+/*   Updated: 2026/12/12 14:09:38 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../push_swap.h"
 
 int	is_empty(t_node *a)
 {
@@ -52,12 +64,11 @@ int	simple_sort(t_node **a, t_node **b, t_opps *op)
 				if (ra(a, op) == -1)
 					return (-1);
 			}
-			else
-				if (rra(a, op) == -1)
-					return (-1);
+			else if (rra(a, op) == -1)
+				return (-1);
 		}
-		if(is_sorted(*a))
-			break;
+		if (is_sorted(*a))
+			break ;
 		if (pb(a, b, op) == -1)
 			return (-1);
 	}

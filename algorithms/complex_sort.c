@@ -1,63 +1,63 @@
-#include "push_swap.h"
-#include <stdio.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   complex_sort.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
+/*   Updated: 2026/12/12 13:59:52 by obounakl         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	the_digit(int val, int i)
+#include "../push_swap.h"
+
+int	get_bit(int num, int k)
 {
-	int	p;
+	return ((num >> k) & 1);
+}
+
+int	get_max_bit(t_node *a)
+{
+	int	max_rank;
+	int	k;
+
+	k = 0;
+	max_rank = list_size(a) - 1;
+	while ((max_rank >> k) != 0)
+	{
+		k++;
+	}
+	return (k);
+}
+
+int	complex_sort(t_node **a, t_node **b, t_opps *opps)
+{
+	int	max_bit;
+	int	i;
 	int	j;
+	int	n;
 
-	if (val == 0)
-		return (0);
-	p = 10;
-	j = 0;
-	while (j++ < i)
-		p = p * 10;
-	val = val % p;
-	j = 0;
-	while (j++ < i)
-		val /= 10;
-	return (val);
-}
-static int	min2(t_node *a, int i)
-{
-	int	m;
-
-	m = the_digit(a->value, i);
-	while (a)
-	{
-		if (the_digit(a->value, i) < m)
-			m = the_digit(a->value, i);
-		a = a->next;
-	}
-	return (m);
-}
-int	one_zero_element(t_node *a)
-{
-	if (!a || !(a->next))
-		return (1);
-	return (0);
-}
-int	complex_sort(t_node **a, t_node **b, t_opps *op)
-{
-	int		i;
-	int		m;
-	t_node	*head;
-
+	n = list_size(*a);
 	i = 0;
-	if (is_sorted(*a))
-		return (1);
-	while (!is_sorted(*a))
+	max_bit = get_max_bit(*a);
+	assign_ranks(*a);
+	while (i < max_bit)
 	{
-		while (!one_zero_element(*a))
+		j = 0;
+		while (j < n)
 		{
-			head = *a;
-			m = min2(*a, i);
-			while (head)
-			{
-				if (m == the_digit(head->value, i))
-			}
+			if (((((*a)->rank) >> i) & 1) == 0)
+				pb(a, b, opps);
+			else
+				ra(a, opps);
+			j++;
 		}
-		while (!is_empty(*b))
-			if (pa())
+		while (*b)
+			pa(a, b, opps);
+		if (is_sorted(*a))
+			break ;
+		i++;
 	}
+	return (1);
 }
