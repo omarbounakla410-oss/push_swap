@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   bench_help.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 19:58:37 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:07:36 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:00:04 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	print_strategy(t_opps opps,  t_flags f)
+void	print_strategy(t_opps opps, t_flags f)
 {
 	ft_putstr_fd("[bench] ", 2);
 	if (f.mode == SIMPLE)

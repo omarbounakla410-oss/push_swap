@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:14:09 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:55:32 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	main(int ac, char **av)
 	if (ret == -1)
 		return (ft_error());
 	init_bench(&opps, &flags);
-	if (ft_args(&a, av,  ret) == -1)
+	if (ft_args(&a, av, ret) == -1)
 		return (ft_error());
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
 		return (ft_error());

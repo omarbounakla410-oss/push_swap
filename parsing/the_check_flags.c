@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   the_check_flags.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/13 09:58:42 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:59:25 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ int	ft_flags(char *c1, char *c2, t_flags *f, int ac)
 	else if (((check_flag(c1) || check_bench(c1)) && ac == 2))
 		exit(1);
 	else if (ac == 3 && (check_flag(c1) || check_bench(c1)) && (check_flag(c2)
-				|| check_bench(c2)))
+			|| check_bench(c2)))
 		exit(1);
 	else if ((is_strnum(c1) == 1 && ac == 2))
 		return (0);
