@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:10:44 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:12:22 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,6 @@ typedef struct s_node
 	int				rank;
 	struct s_node	*next;
 }					t_node;
-
-typedef struct s_input
-{
-	char			*s;
-	struct s_input	*next;
-}					t_input;
 
 typedef enum s_mode
 {
