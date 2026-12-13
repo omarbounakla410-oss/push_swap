@@ -12,7 +12,6 @@
 
 #include "../push_swap.h"
 
-
 int	is_strnum(char *c)
 {
 	int	i;

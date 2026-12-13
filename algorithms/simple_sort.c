@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 14:09:37 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/12 14:09:38 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:27:21 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,16 +50,13 @@ int	get_the_index(int a, t_node *list)
 
 int	simple_sort(t_node **a, t_node **b, t_opps *op)
 {
-	int	m;
-
 	if (!a || !*a)
 		return (-1);
 	while (!is_empty(*a))
 	{
-		m = min(*a);
-		while ((*a)->value != m)
+		while ((*a)->value != min(*a))
 		{
-			if (list_size(*a) / 2 >= get_the_index(m, *a))
+			if (list_size(*a) / 2 >= get_the_index(min(*a), *a))
 			{
 				if (ra(a, op) == -1)
 					return (-1);

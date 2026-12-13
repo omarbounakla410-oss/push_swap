@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 15:47:47 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:59:05 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ void	display_list(t_node *stack)
 	{
 		printf("%d ", stack->value);
 		stack = stack->next;
-		/* code */
 	}
 	printf("\n");
 }
@@ -71,6 +70,6 @@ int	main(int ac, char **av)
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
 		return (ft_error());
 	if (flags.bench == 1)
-		print_bench(opps);
+		print_bench(opps, flags);
 	free_list(&a);
 }

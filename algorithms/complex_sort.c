@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 13:59:52 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:07:01 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	complex_sort(t_node **a, t_node **b, t_opps *opps)
 	i = 0;
 	max_bit = get_max_bit(*a);
 	assign_ranks(*a);
-	while (i < max_bit)
+	while (i < max_bit && !is_sorted(*a))
 	{
 		j = 0;
 		while (j < n)
@@ -55,8 +55,6 @@ int	complex_sort(t_node **a, t_node **b, t_opps *opps)
 		}
 		while (*b)
 			pa(a, b, opps);
-		if (is_sorted(*a))
-			break ;
 		i++;
 	}
 	return (1);
