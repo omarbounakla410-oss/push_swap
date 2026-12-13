@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 16:59:05 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:10:09 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,6 @@ int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 	return (1);
 }
 
-void	display_list(t_node *stack)
-{
-	while (stack)
-	{
-		printf("%d ", stack->value);
-		stack = stack->next;
-	}
-	printf("\n");
-}
-
 int	main(int ac, char **av)
 {
 	t_node	*a;
@@ -65,7 +55,7 @@ int	main(int ac, char **av)
 	if (ret == -1)
 		return (ft_error());
 	init_bench(&opps, &flags);
-	if (ft_args(&a, av, ret) == -1)
+	if (ft_args(&a, av,  ret) == -1)
 		return (ft_error());
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
 		return (ft_error());

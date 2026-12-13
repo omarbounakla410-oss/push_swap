@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:13:09 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/12 16:42:00 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:08:15 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	ft_putchar(char c, int fd)
 	write(fd, &c, 1);
 }
 
-void	print_bench(t_opps opps, t_flags f)
+void	print_bench(t_opps opps ,  t_flags f)
 {
 	int	i;
 

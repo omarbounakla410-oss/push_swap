@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 16:44:16 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:10:44 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void				init_bench(t_opps *opps, t_flags *flags);
 size_t				ft_strlen(const char *s);
 int					count(char **v, int ret);
 int					ft_flags(char *c1, char *c2, t_flags *f, int ac);
-int					ft_args(t_node **a, char **v, int ret);
+int	ft_args(t_node **a, char **v, int ret);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 size_t				ft_strlen(const char *s);
 int					is_strnum(char *c);

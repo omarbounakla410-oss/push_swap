@@ -6,16 +6,11 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 17:07:01 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:02:44 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-int	get_bit(int num, int k)
-{
-	return ((num >> k) & 1);
-}
 
 int	get_max_bit(t_node *a)
 {
