@@ -29,7 +29,7 @@ void	ft_lstadd_back(t_node **lst, t_node *new)
 	curr->next = new;
 }
 
-int	ft_args(t_node **a, char **v,int ac, int ret)
+int	ft_args(t_node **a, char **v, int ac, int ret)
 {
 	int	i;
 	int	*tab;

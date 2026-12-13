@@ -55,7 +55,7 @@ int	main(int ac, char **av)
 	if (ret == -1)
 		return (ft_error());
 	init_bench(&opps, &flags);
-	if (ft_args(&a, av, ac,  ret) == -1)
+	if (ft_args(&a, av, ac, ret) == -1)
 		return (ft_error());
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
 		return (ft_error());
