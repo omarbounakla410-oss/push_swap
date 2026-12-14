@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:30 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/14 07:35:32 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/14 08:27:24 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,15 +81,14 @@ int	ft_flags(char *c1, char *c2, t_flags *f, int ac)
 	int	count;
 
 	count = 0;
-	if (is_strnum(c1) == 0 && check_bench(c1) != 0 && check_flag(c1) == -1)
-		return (-1);
-	else if (((check_flag(c1) || check_bench(c1)) && ac == 2))
-		exit(1);
-	else if (ac == 3 && (check_flag(c1) != -1 || check_bench(c1) == 0)
-		&& (check_flag(c2) != -1 || check_bench(c2) == 0))
-		exit(1);
-	else if ((is_strnum(c1) == 1 && ac == 2))
+	if (!(c1[0] == '-' && c1[1] == '-'))
 		return (0);
+	if (check_flag(c1) == -1 && check_bench(c1) != 0)
+		return (-1);
+	if (ac < 3)
+		exit(0);
+	if (ac == 3 && (check_flag(c2) != -1 || check_bench(c2) == 0))
+		exit(0);
 	if (!ft_strcmp(c1, c2) || (check_flag(c1) != -1 && check_flag(c2) != -1))
 		return (-1);
 	ft_fill(c1, c2, f, &count);
