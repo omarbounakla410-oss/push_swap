@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:55:32 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/14 08:42:35 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@ int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 	double	disorder;
 
 	if (check_duplicates(*a))
+	{
+		free_list(a);
 		return (-1);
+	}
 	disorder = compute_disorder(*a);
 	opps->disorder = disorder;
 	if (is_sorted(*a))
