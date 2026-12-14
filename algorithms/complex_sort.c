@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:02:44 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:11:36 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,12 @@ int	complex_sort(t_node **a, t_node **b, t_opps *opps)
 		while (j < n)
 		{
 			if (((((*a)->rank) >> i) & 1) == 0)
-				pb(a, b, opps);
-			else
-				ra(a, opps);
+			{
+				if (pb(a, b, opps) == -1)
+					return (-1);
+			}
+			else if (ra(a, opps) == -1)
+				return (-1);
 			j++;
 		}
 		while (*b)
