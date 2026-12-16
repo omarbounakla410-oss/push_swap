@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/14 08:42:35 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:11:26 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,12 +56,12 @@ int	main(int ac, char **av)
 	flags.bench = 0;
 	ret = ft_flags(av[1], av[2], &flags, ac);
 	if (ret == -1)
-		return (ft_error());
+		return (ft_error(&a, &b));
 	init_bench(&opps, &flags);
 	if (ft_args(&a, av, ret) == -1)
-		return (ft_error());
+		return (ft_error(&a, &b));
 	if (ft_sort(&a, &b, flags.mode, &opps) == -1)
-		return (ft_error());
+		return (ft_error(&a, &b));
 	if (flags.bench == 1)
 		print_bench(opps, flags);
 	free_list(&a);

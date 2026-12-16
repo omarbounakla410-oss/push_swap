@@ -1,257 +1,535 @@
 #!/usr/bin/env python3
-import subprocess, itertools, random, sys, shutil, re
+"""
+Strict test suite for push_swap (adaptive / simple / medium / complex / --bench).
+
+Usage:
+    python3 test_push_swap.py                      # full run
+    python3 test_push_swap.py --valgrind           # every run wrapped in valgrind (slow, caps sizes)
+    python3 test_push_swap.py --runs 30 --seed 42  # more fuzzing, reproducible
+    python3 test_push_swap.py --bin ./push_swap --limit100 700 --limit500 5500
+
+What is verified (strictly):
+  * Error cases: exit 1, stdout empty, stderr == "Error\\n" exactly.
+  * Silent cases: exit 0, stdout and stderr empty.
+  * Output format: only valid op names, one per line, final newline, no blanks/spaces.
+  * Simulation: invalid ops (pa/pb on empty stack), useless no-op instructions,
+    final state must be sorted ascending with stack b empty.
+  * --bench: exactly 5 stderr lines, exact format, disorder value, strategy label,
+    total_ops and every per-op counter must match the real stdout.
+  * Write failure (stdout = /dev/full): exit 1, "Error\\n", (valgrind: no leaks).
+  * Determinism: same input gives same output.
+  * Optional op-count limits.
+"""
+import argparse
+import math
+import os
+import random
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
 from collections import Counter
 
-PS = "./push_swap"
-fails = 0      # correctness failures
-perfs = 0      # performance warnings
-VALID = {"sa","sb","ss","pa","pb","ra","rb","rr","rra","rrb","rrr"}
+INT_MIN, INT_MAX = -2147483648, 2147483647
+OPS = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"}
+MODES = {"--simple": "Simple", "--medium": "Medium",
+         "--complex": "Complex", "--adaptive": "Adaptive"}
+COMPLEXITY = {"Simple": "O(n²)", "Medium": "O(n√n)", "Complex": "O(n log n)"}
 
-# ---- EDIT THESE to match your subject --------------------------------
-PERF_ADAPTIVE = {100: 700, 500: 5500}          # random input, adaptive
-PERF_SMALL    = {2: 1, 3: 3, 4: 8, 5: 12}      # adaptive, worst case
-# -----------------------------------------------------------------------
+R_DIS = re.compile(r"^\[bench\] disorder:  (\d+),(\d\d)%$")
+R_STR = re.compile(r"^\[bench\] strategy: (Simple|Medium|Complex|Adaptive) / (O\(n²\)|O\(n√n\)|O\(n log n\))$")
+R_TOT = re.compile(r"^\[bench\] total_ops : (\d+)$")
+R_L1 = re.compile(r"^\[bench\] sa: (\d+) sb: (\d+) ss: (\d+) pa: (\d+) pb: (\d+) ?$")
+R_L2 = re.compile(r"^\[bench\] ra: (\d+) rb: (\d+) rr: (\d+) rra: (\d+) rrb: (\d+) rrr: (\d+)$")
 
-def run(args, timeout=60):
-    p = subprocess.run([PS] + args, capture_output=True, text=True,
-                       encoding="utf-8", timeout=timeout)
-    return p.returncode, p.stdout, p.stderr
 
-def fail(msg):
-    global fails; fails += 1; print("FAIL", msg)
+# --------------------------------------------------------------------------- #
+# Framework
+# --------------------------------------------------------------------------- #
+class Suite:
+    def __init__(self, args):
+        self.bin = args.bin
+        self.vg = args.valgrind
+        self.timeout = args.timeout * (10 if args.valgrind else 1)
+        self.checks = 0
+        self.fails = []
+        self.max_print = 40
 
-def perf(msg):
-    global perfs; perfs += 1; print("PERF", msg)
+    def check(self, cond, msg, cmd=None):
+        self.checks += 1
+        if not cond:
+            self.fails.append((msg, cmd))
+        return cond
 
-def nums_of(args):
-    return [int(t) for t in " ".join(args).split() if not t.startswith("--")]
+    def run(self, argv, to_devfull=False):
+        """Run the binary. Returns (rc, stdout, stderr, cmdline_str) or rc=None on timeout."""
+        cmd = [self.bin] + argv
+        log = None
+        if self.vg:
+            fd, log = tempfile.mkstemp(prefix="vg_", suffix=".log")
+            os.close(fd)
+            cmd = ["valgrind", "--leak-check=full", "--show-leak-kinds=all",
+                   "--errors-for-leak-kinds=all", "--error-exitcode=42",
+                   "--log-file=" + log] + cmd
+        shown = " ".join(shlex.quote(c) for c in [self.bin] + argv)
+        if to_devfull:
+            shown += " > /dev/full"
+        try:
+            if to_devfull:
+                with open("/dev/full", "wb") as full:
+                    p = subprocess.run(cmd, stdout=full, stderr=subprocess.PIPE,
+                                       timeout=self.timeout)
+                out = b""
+            else:
+                p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   timeout=self.timeout)
+                out = p.stdout
+        except subprocess.TimeoutExpired:
+            self.check(False, f"TIMEOUT after {self.timeout}s", shown)
+            return None, "", "", shown
+        finally:
+            pass
+        if log:
+            try:
+                with open(log, errors="replace") as f:
+                    text = f.read()
+            finally:
+                os.unlink(log)
+            ok = (p.returncode != 42 and "ERROR SUMMARY: 0 errors" in text
+                  and "no leaks are possible" in text)
+            self.check(ok, "VALGRIND reported errors/leaks:\n" + "\n".join(
+                l for l in text.splitlines() if "==" in l and
+                any(k in l for k in ("lost", "Invalid", "uninit", "Conditional",
+                                     "ERROR SUMMARY", "still reachable"))), shown)
+        return (p.returncode, out.decode("utf-8", "replace"),
+                p.stderr.decode("utf-8", "replace"), shown)
 
-def parse_ops(out):
-    if out == "": return []
-    if not out.endswith("\n") or "\n\n" in out: return None
-    return out[:-1].split("\n")
+    # ---- expectation helpers ------------------------------------------------
+    def expect_error(self, argv, to_devfull=False):
+        rc, out, err, cmd = self.run(argv, to_devfull)
+        if rc is None:
+            return
+        self.check(rc == 1, f"expected exit 1, got {rc}", cmd)
+        self.check(out == "", f"stdout must be empty on error, got {out[:60]!r}", cmd)
+        self.check(err == "Error\n", f"stderr must be exactly 'Error\\n', got {err[:80]!r}", cmd)
+
+    def expect_silent(self, argv):
+        rc, out, err, cmd = self.run(argv)
+        if rc is None:
+            return
+        self.check(rc == 0, f"expected exit 0, got {rc}", cmd)
+        self.check(out == "", f"stdout must be empty, got {out[:60]!r}", cmd)
+        self.check(err == "", f"stderr must be empty, got {err[:60]!r}", cmd)
+
+    def verify_sort(self, argv, nums, strict_determinism=False):
+        """Run, then verify everything about a valid sorting run. Returns ops list or None."""
+        rc, out, err, cmd = self.run(argv)
+        if rc is None:
+            return None
+        if not self.check(rc == 0, f"expected exit 0, got {rc} (stderr={err[:80]!r})", cmd):
+            return None
+        mode, bench = parse_flags(argv)
+
+        # --- stdout format
+        if not self.check(out == "" or out.endswith("\n"), "stdout must end with newline", cmd):
+            return None
+        ops = out.split("\n")[:-1] if out else []
+        bad = [o for o in ops if o not in OPS]
+        if not self.check(not bad, f"invalid instruction(s) in stdout: {bad[:5]!r}", cmd):
+            return None
+
+        # --- simulation
+        problem = simulate(nums, ops)
+        if not self.check(problem is None, f"simulation: {problem}", cmd):
+            return None
+
+        # --- stderr
+        if bench:
+            self.verify_bench(err, nums, ops, mode, cmd)
+        else:
+            self.check(err == "", f"stderr must be empty without --bench, got {err[:60]!r}", cmd)
+
+        # --- sorted input must print nothing
+        if list(nums) == sorted(nums):
+            self.check(ops == [], "already sorted input must print 0 instructions", cmd)
+
+        if strict_determinism:
+            rc2, out2, _, _ = self.run(argv)
+            self.check(out2 == out, "non-deterministic output between two runs", cmd)
+        return ops
+
+    def verify_bench(self, err, nums, ops, mode, cmd):
+        lines = err.split("\n")
+        if not self.check(len(lines) == 6 and lines[5] == "",
+                          f"--bench must print exactly 5 lines on stderr, got {len(lines) - 1}", cmd):
+            return
+        m = [R_DIS.match(lines[0]), R_STR.match(lines[1]), R_TOT.match(lines[2]),
+             R_L1.match(lines[3]), R_L2.match(lines[4])]
+        for i, mm in enumerate(m):
+            if not self.check(mm is not None, f"bench line {i + 1} has wrong format: {lines[i]!r}", cmd):
+                return
+        d = disorder(nums)
+        printed = int(m[0].group(1)) * 100 + int(m[0].group(2))
+        accepted = {int(d * 10000), int(d * 10000 + 0.5)}
+        self.check(printed in accepted,
+                   f"disorder printed {m[0].group(1)},{m[0].group(2)}% but expected "
+                   f"{d * 100:.4f}%", cmd)
+        label = mode
+        if label == "Adaptive":
+            comp = "O(n²)" if d < 0.2 else "O(n√n)" if d < 0.5 else "O(n log n)"
+        else:
+            comp = COMPLEXITY[label]
+        self.check(m[1].group(1) == label and m[1].group(2) == comp,
+                   f"strategy line is {lines[1]!r}, expected '{label} / {comp}'", cmd)
+        self.check(int(m[2].group(1)) == len(ops),
+                   f"total_ops={m[2].group(1)} but stdout has {len(ops)} instructions", cmd)
+        c = Counter(ops)
+        names1 = ["sa", "sb", "ss", "pa", "pb"]
+        names2 = ["ra", "rb", "rr", "rra", "rrb", "rrr"]
+        got = [int(x) for x in m[3].groups()] + [int(x) for x in m[4].groups()]
+        exp = [c[n] for n in names1 + names2]
+        self.check(got == exp, f"bench counters {got} != real counts {exp} "
+                               f"({names1 + names2})", cmd)
+
+
+# --------------------------------------------------------------------------- #
+# Helpers
+# --------------------------------------------------------------------------- #
+def parse_flags(argv):
+    """Mimic the CLI: up to 2 leading --flags. Returns (mode_label, bench_bool)."""
+    mode, bench = "Adaptive", False
+    for a in argv[:2]:
+        if a in MODES:
+            mode = MODES[a]
+        elif a == "--bench":
+            bench = True
+    return mode, bench
+
+
+def disorder(nums):
+    mistakes = total = 0
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            total += 1
+            if nums[i] > nums[j]:
+                mistakes += 1
+    return 0.0 if total == 0 else mistakes / total
+
 
 def simulate(nums, ops):
-    a, b = nums[:], []
-    for op in ops:
-        if op not in VALID: return None
-        if   op == "sa" and len(a) > 1: a[0], a[1] = a[1], a[0]
-        elif op == "sb" and len(b) > 1: b[0], b[1] = b[1], b[0]
-        elif op == "ss":
-            if len(a) > 1: a[0], a[1] = a[1], a[0]
-            if len(b) > 1: b[0], b[1] = b[1], b[0]
-        elif op == "pa" and b: a.insert(0, b.pop(0))
-        elif op == "pb" and a: b.insert(0, a.pop(0))
-        elif op == "ra" and a: a.append(a.pop(0))
-        elif op == "rb" and b: b.append(b.pop(0))
-        elif op == "rr":
-            if a: a.append(a.pop(0))
-            if b: b.append(b.pop(0))
-        elif op == "rra" and a: a.insert(0, a.pop())
-        elif op == "rrb" and b: b.insert(0, b.pop())
-        elif op == "rrr":
-            if a: a.insert(0, a.pop())
-            if b: b.insert(0, b.pop())
-    return a == sorted(nums) and not b
+    """Strict checker. Returns None if OK, else a message."""
+    a, b = list(nums), []
+    for k, o in enumerate(ops):
+        at = f"instruction #{k + 1} ({o})"
+        if o == "pa":
+            if not b:
+                return f"{at}: pa on empty b"
+            a.insert(0, b.pop(0))
+        elif o == "pb":
+            if not a:
+                return f"{at}: pb on empty a"
+            b.insert(0, a.pop(0))
+        elif o == "sa":
+            if len(a) < 2:
+                return f"{at}: useless/invalid (a has {len(a)})"
+            a[0], a[1] = a[1], a[0]
+        elif o == "sb":
+            if len(b) < 2:
+                return f"{at}: useless/invalid (b has {len(b)})"
+            b[0], b[1] = b[1], b[0]
+        elif o == "ss":
+            if len(a) < 2 and len(b) < 2:
+                return f"{at}: both stacks too small"
+            if len(a) >= 2:
+                a[0], a[1] = a[1], a[0]
+            if len(b) >= 2:
+                b[0], b[1] = b[1], b[0]
+        elif o == "ra":
+            if len(a) < 2:
+                return f"{at}: useless/invalid (a has {len(a)})"
+            a.append(a.pop(0))
+        elif o == "rb":
+            if len(b) < 2:
+                return f"{at}: useless/invalid (b has {len(b)})"
+            b.append(b.pop(0))
+        elif o == "rr":
+            if len(a) < 2 and len(b) < 2:
+                return f"{at}: both stacks too small"
+            if len(a) >= 2:
+                a.append(a.pop(0))
+            if len(b) >= 2:
+                b.append(b.pop(0))
+        elif o == "rra":
+            if len(a) < 2:
+                return f"{at}: useless/invalid (a has {len(a)})"
+            a.insert(0, a.pop())
+        elif o == "rrb":
+            if len(b) < 2:
+                return f"{at}: useless/invalid (b has {len(b)})"
+            b.insert(0, b.pop())
+        elif o == "rrr":
+            if len(a) < 2 and len(b) < 2:
+                return f"{at}: both stacks too small"
+            if len(a) >= 2:
+                a.insert(0, a.pop())
+            if len(b) >= 2:
+                b.insert(0, b.pop())
+    if b:
+        return f"final: stack b not empty ({len(b)} left)"
+    if a != sorted(nums):
+        return "final: stack a is NOT sorted"
+    return None
 
-def disorder(l):
-    n = len(l)
-    inv = sum(1 for i in range(n) for j in range(i+1, n) if l[i] > l[j])
-    return inv / (n*(n-1)/2) if n > 1 else 0.0
 
-# ---------- helpers for each expected behaviour ----------
-def expect_error(args, label=None):
-    try: rc, out, err = run(args)
-    except subprocess.TimeoutExpired: return fail(f"error {args}: TIMEOUT")
-    if rc < 0:               fail(f"error {args}: CRASH signal {-rc}")
-    elif out != "":          fail(f"error {args}: stdout not empty: {out!r}")
-    elif err != "Error\n":   fail(f"error {args}: stderr={err!r} (want 'Error\\n')")
-    elif rc != 1:            fail(f"error {args}: exit code {rc} (want 1)")
+def uniq(rng, n, lo=-1000, hi=1000):
+    return rng.sample(range(lo, hi + 1), n)
 
-def expect_silent(args):
-    try: rc, out, err = run(args)
-    except subprocess.TimeoutExpired: return fail(f"silent {args}: TIMEOUT")
-    if rc != 0 or out != "" or err != "":
-        fail(f"silent {args}: rc={rc} stdout={out!r} stderr={err!r}")
 
-def expect_sorted(args, name=None, perf_limit=None):
-    """Run, verify valid + sorts correctly. Returns op count or None."""
-    name = name or str(args[:6])
-    try: rc, out, err = run(args)
-    except subprocess.TimeoutExpired:
-        fail(f"{name}: TIMEOUT"); return None
-    if rc < 0:  fail(f"{name}: CRASH signal {-rc}"); return None
-    if rc != 0: fail(f"{name}: exit code {rc}, stderr={err!r}"); return None
-    ops = parse_ops(out)
-    if ops is None: fail(f"{name}: bad output format (blank line / no final \\n)"); return None
-    ok = simulate(nums_of(args), ops)
-    if ok is None: fail(f"{name}: invalid instruction in output"); return None
-    if not ok:     fail(f"{name}: NOT SORTED"); return None
-    if perf_limit is not None and len(ops) > perf_limit:
-        perf(f"{name}: {len(ops)} ops > {perf_limit}")
-    return len(ops)
+def nearly_sorted(rng, n, swaps):
+    a = list(range(n))
+    for _ in range(swaps):
+        i, j = rng.randrange(n), rng.randrange(n)
+        a[i], a[j] = a[j], a[i]
+    return [x * 3 - 50 for x in a]
 
-S = lambda l: [str(x) for x in l]
-MODES = ["--simple", "--medium", "--complex", "--adaptive", None]
-fl = lambda m: [m] if m else []
 
-# =========================================================
-print("== 1. error cases (stderr 'Error\\n', stdout empty, exit 1) ==")
-for a in [["abc"], ["1","a"], ["1","1"], ["1","2","1"], ["2147483648"],
-          ["-2147483649"], ["99999999999999999999"], [""], ["1",""], ["+"],
-          ["-"], ["1-2"], ["--"], ["--bad","1"], ["1.5"], ["0x10"],
-          ["1","2","3","3"], ["1 2 2"], ["1 a"], [" "], ["--bench","abc"],
-          ["-0","0"], ["+0","0"], ["+5","5"], ["007","7"],
-          ["--simple","--medium","1"], ["--bench","--bench","1"],
-          ["--simple","--simple","1"], ["--bench","--simple","--medium","1"],
-          ["--Bench","1"], ["-bench","1"], ["--bench","1","--bench"],
-          ["3","2","--bench"], ["--bench","1","1"], ["1","2","3","--simple"],
-          ["2147483647","2147483648"], ["--complex","1","x"]]:
-    expect_error(a)
+def to_args(rng, nums):
+    """Randomly split the numbers over several argv entries and/or quoted strings."""
+    style = rng.randrange(3)
+    if style == 0:
+        return [str(x) for x in nums]
+    if style == 1:
+        return [" ".join(str(x) for x in nums)]
+    out, i = [], 0
+    while i < len(nums):
+        k = rng.randint(1, 4)
+        out.append(" ".join(str(x) for x in nums[i:i + k]))
+        i += k
+    return out
 
-print("== 2. no numbers -> print nothing, exit 0 ==")
-for a in [[], ["--bench"], ["--simple"], ["--medium"], ["--complex"],
-          ["--adaptive"], ["--bench","--simple"]]:
-    expect_silent(a)
 
-print("== 3. already sorted / single value -> no output ==")
-for a in [["0"], ["42"], ["1","2","3"], ["-5","0","7"], ["1 2 3"],
-          ["-2147483648","2147483647"], ["+1","+2"], ["0000000000000000000001"],
-          ["--bench","1"], ["--simple","1","2"], ["--bench","--medium","1","2","3"]]:
-    try: rc, out, err = run(a)
-    except subprocess.TimeoutExpired: fail(f"sorted {a}: TIMEOUT"); continue
-    if rc != 0 or out != "": fail(f"sorted {a}: rc={rc} stdout={out!r}")
-    if "--bench" in a and "[bench]" not in err: fail(f"sorted {a}: no bench on stderr")
-    if "--bench" not in a and err != "": fail(f"sorted {a}: stderr={err!r}")
+# --------------------------------------------------------------------------- #
+# Test sections
+# --------------------------------------------------------------------------- #
+def section(title):
+    print(f"\n=== {title}")
 
-print("== 4. every permutation n=2..7, every mode ==")
-for n in range(2, 8):
-    for m in MODES:
-        worst = 0
-        for p in itertools.permutations(range(n)):
-            lim = PERF_SMALL.get(n) if m in ("--adaptive", None) else None
-            r = expect_sorted(fl(m) + S(p), f"perm {m} {p}", lim)
-            if r is None: break
-            worst = max(worst, r)
-        print(f"   n={n} {str(m):11s} worst={worst}")
 
-print("== 5. formats and value edges ==")
-expect_sorted(S([2147483647, -2147483648, 0]))
-expect_sorted(S([2147483647, -2147483648, 0, -1, 1]))
-expect_sorted(S([-1, -5, -3, -10, -7]))
-expect_sorted(["+3", "+1", "+2"])
-expect_sorted(["3 2 1"])
-expect_sorted(["3 2", "1", "5 4"])
-expect_sorted(["  3   2    1  "])
-expect_sorted(["007", "1", "-0003"])
-expect_sorted(["--bench", "3 2 1"])
-expect_sorted(["--simple", "3 2 1"])
-expect_sorted(["--bench", "--medium", "5 4 3 2 1"])
-expect_sorted(["--medium", "--bench", "5 4 3 2 1"])
-expect_sorted(["--complex", "--bench", "5", "4", "3", "2", "1"])
-expect_sorted(["--bench", "--complex", "5", "4", "3", "2", "1"])
-big = random.Random(7).sample(range(-5000, 5000), 500)
-expect_sorted([" ".join(S(big))], "one quoted arg of 500 numbers")
-expect_sorted(S(big[:250]) + [" ".join(S(big[250:]))], "mixed 250 + quoted 250")
+def t_errors(s):
+    section("Error cases")
+    cases = [
+        ["1", "1"], ["a"], ["1", "a"], ["-"], ["+"], ["--1"], ["+-1"], ["-+1"],
+        ["2147483648"], ["-2147483649"], ["99999999999999999999"],
+        ["-99999999999999999999"], ["1", "2", "3", "3"], ["1 2 2"], ["-0", "0"],
+        ["+0", "0"], ["0001", "1"], ["1", "2", "--simple"], [""], ["   "],
+        ["1 2", ""], ["", "1"], ["1", "--bench"], ["1.5"], ["0x1"], ["1,2"],
+        ["1e3"], ["1-"], ["1+1"], ["- 1"], ["--simple", "--simple", "5", "4"],
+        ["--simple", "--medium", "5", "4"], ["--bench", "--bench", "5", "4"],
+        ["--adaptive", "--complex", "5", "4"], ["--foo", "5", "4"],
+        ["--simple", "--bench", "a"], ["--bench", "--simple", "1", "1"],
+        ["--simple", "--foo", "3", "2"], ["---", "1", "2"], ["--", "1", "2"],
+        ["3", "2147483648"], ["2147483647", "2147483647"],
+        ["-2147483648", "-2147483648"], ["1\t2", "1"],
+    ]
+    for c in cases:
+        s.expect_error(c)
 
-print("== 6. big inputs, every mode ==")
-random.seed(1337)
-def patterns(n):
-    base = list(range(-n // 2, n - n // 2))
-    near = base[:]
-    for _ in range(max(1, n // 20)):
-        i, j = random.randrange(n), random.randrange(n); near[i], near[j] = near[j], near[i]
-    return {"sorted-but-last": base[1:] + base[:1], "reverse": base[::-1], "nearly": near,
-            "random": random.sample(range(-10**6, 10**6), n),
-            "extremes": random.sample(range(-2**31, 2**31), n),
-            "same-parity": [x*2 for x in random.sample(range(n), n)]}
-for n in (7, 10, 50, 100, 500, 1000):
-    for pname, data in patterns(n).items():
-        for m in MODES:
-            if m == "--simple" and n > 500: continue
-            r = expect_sorted(fl(m) + S(data), f"n={n} {pname} {m}")
-            if r is not None and n in (100, 500):
-                print(f"   n={n:4d} {pname:15s} {str(m):11s} -> {r}")
 
-print("== 7. repeated random runs (adaptive) vs your limits ==")
-w = {100: 0, 500: 0}
-for n, runs in ((100, 30), (500, 10)):
-    for _ in range(runs):
-        r = expect_sorted(S(random.sample(range(-10000, 10000), n)),
-                          f"rand{n}", PERF_ADAPTIVE.get(n))
-        w[n] = max(w[n], r or 0)
-print(f"   worst 100 = {w[100]}   worst 500 = {w[500]}")
+def t_silent(s):
+    section("Cases that print nothing and exit 0")
+    cases = [
+        [], ["42"], ["1", "2", "3"], ["-5"], ["+5"], ["0"], ["-0"],
+        [str(INT_MIN), "0", str(INT_MAX)], ["--simple"], ["--medium"],
+        ["--complex"], ["--adaptive"], ["--bench"], ["--simple", "--bench"],
+        ["--bench", "--simple"], ["--bench", "--adaptive"], ["1 2 3"],
+        ["--simple", "1", "2", "3"], ["--complex", "1 2 3 4 5"],
+    ]
+    for c in cases:
+        s.expect_silent(c)
 
-print("== 8. bench output ==")
-rc, out, err = run(["--bench", "3", "2", "1"])
-if "[bench]" not in err or "[bench]" in out: fail(f"bench must go to stderr only: {err!r}")
-rc, out, err = run(["--bench", "1"])
-if "[bench]" not in err: fail(f"'./push_swap --bench 1' printed no bench: {err!r}")
 
-# stdout identical with and without --bench
-d = S(random.sample(range(1000), 60))
-if run(d)[1] != run(["--bench"] + d)[1]: fail("--bench changes stdout")
+def t_valid_formats(s):
+    section("Valid input formats")
+    cases = [
+        (["3 2 1"], [3, 2, 1]),
+        (["  3   2  1 "], [3, 2, 1]),
+        (["3 2", "1"], [3, 2, 1]),
+        (["3", "2 1"], [3, 2, 1]),
+        (["+3", "-2", "1"], [3, -2, 1]),
+        (["0001", "2", "-0003"], [1, 2, -3]),
+        ([str(INT_MAX), str(INT_MIN), "0"], [INT_MAX, INT_MIN, 0]),
+        (["5 4", "3", "2 1"], [5, 4, 3, 2, 1]),
+        (["2", "1"], [2, 1]),
+        (["1", "3", "2"], [1, 3, 2]),
+        (["-1", "-2", "-3", "-4", "-5"], [-1, -2, -3, -4, -5]),
+        (["+0", "-1"], [0, -1]),
+    ]
+    for flags in ([], ["--simple"], ["--medium"], ["--complex"], ["--adaptive"],
+                  ["--bench"], ["--bench", "--complex"], ["--medium", "--bench"]):
+        for args, nums in cases:
+            s.verify_sort(flags + args, nums)
 
-# forced-mode labels
-for flag, label in (("--simple", "Simple / O(n²)"), ("--medium", "Medium / O(n√n)"),
-                    ("--complex", "Complex / O(n log n)")):
-    err = run(["--bench", flag] + d)[2]
-    if label not in err: fail(f"bench label for {flag}: want {label!r}, stderr={err!r}")
-    err = run([flag, "--bench"] + d)[2]
-    if label not in err: fail(f"bench label (flag order) {flag}: stderr={err!r}")
 
-# adaptive label must follow the disorder thresholds 0.2 / 0.5
-n = 60
-cases = {"O(n²)":      list(range(int(n*.3)))[::-1] + list(range(int(n*.3), n)),     # ~0.09
-         "O(n√n)":     list(range(int(n*.55)))[::-1] + list(range(int(n*.55), n)),   # ~0.30
-         "O(n log n)": list(range(n))[::-1]}                                          # 1.0
-for cx, data in cases.items():
-    err = run(["--bench"] + S(data))[2]
-    if "Adaptive" not in err or cx not in err:
-        fail(f"adaptive label: disorder={disorder(data):.2f} want {cx}, got {err.splitlines()[1:2]}")
+def t_small_exhaustive(s, vg):
+    section("Exhaustive permutations (n = 2..5), every mode")
+    import itertools
+    sizes = (2, 3, 4) if vg else (2, 3, 4, 5)
+    for n in sizes:
+        for perm in itertools.permutations(range(n)):
+            nums = [p - 2 for p in perm]
+            for flag in ("--simple", "--medium", "--complex", "--adaptive"):
+                s.verify_sort([flag] + [str(x) for x in nums], nums)
 
-# printed disorder value, counters and total_ops must match reality
-for data in (random.sample(range(1000), 40), cases["O(n√n)"], cases["O(n²)"]):
-    for m in ("--simple", "--medium", "--complex", "--adaptive"):
-        rc, out, err = run(["--bench", m] + S(data))
-        ops = parse_ops(out) or []
-        mm = re.search(r"disorder:\s*(\d+),(\d\d)%", err)
-        if not mm or abs(int(mm[1])*100 + int(mm[2]) - int(disorder(data)*10000)) > 1:
-            fail(f"bench disorder wrong ({m}): {err.splitlines()[:1]} vs {disorder(data)*100:.2f}%")
-        t = re.search(r"total_ops\s*:\s*(\d+)", err)
-        if not t or int(t[1]) != len(ops):
-            fail(f"bench total_ops {t[1] if t else None} != real {len(ops)} ({m})")
-        got = {k: int(v) for k, v in re.findall(r"\b(sa|sb|ss|pa|pb|ra|rb|rr|rra|rrb|rrr):\s*(\d+)", err)}
-        real = Counter(ops)
-        for k in VALID:
-            if got.get(k) != real.get(k, 0):
-                fail(f"bench counter {k}: printed {got.get(k)} real {real.get(k, 0)} ({m})")
 
-print("== 9. wasteful patterns in output (n=100 random, adaptive) ==")
-ops = parse_ops(run(S(random.sample(range(1000), 100)))[1])
-cancel = {("ra","rra"),("rra","ra"),("rb","rrb"),("rrb","rb"),("pa","pb"),("pb","pa"),
-          ("sa","sa"),("sb","sb")}
-c = sum(1 for x, y in zip(ops, ops[1:]) if (x, y) in cancel)
-if c: perf(f"{c} adjacent cancelling pairs (ra/rra, pa/pb ...) in output")
+def t_bench_consistency(s, rng):
+    section("--bench consistency + adaptive thresholds")
+    cases = []
+    for n in (10, 20, 50, 100):
+        for swaps in (1, 2, 5, n // 4, n // 2, n):
+            cases.append(nearly_sorted(rng, n, swaps))
+        cases.append(list(range(n, 0, -1)))
+        cases.append(list(range(1, n + 1)))
+        cases.append(uniq(rng, n))
+    for nums in cases:
+        flags = rng.choice([["--bench"], ["--bench", "--adaptive"],
+                            ["--adaptive", "--bench"], ["--bench", "--simple"],
+                            ["--medium", "--bench"], ["--complex", "--bench"]])
+        s.verify_sort(flags + [str(x) for x in nums], nums)
 
-print("== 10. valgrind ==")
-if shutil.which("valgrind"):
-    runs = [["3","2","1"], ["1","1"], ["abc"], ["1","2","1"], ["1","2","abc"],
-            ["--bad","1"], ["3 2 1"], ["--bench","5","4","3","2","1"],
-            ["--bench"], ["--simple"], ["1","2","3"],
-            ["--simple"] + S(random.sample(range(100), 50)),
-            ["--medium"] + S(random.sample(range(100), 50)),
-            ["--complex"] + S(random.sample(range(100), 50)),
-            ["--bench"] + S(random.sample(range(100), 50))]
-    for a in runs:
-        p = subprocess.run(["valgrind", "--leak-check=full", "--show-leak-kinds=all",
-                            "--errors-for-leak-kinds=all", "--error-exitcode=42", PS] + a,
-                           capture_output=True, text=True)
-        if p.returncode == 42:
-            fail(f"valgrind {a[:4]}...: leak or memory error\n" +
-                 "\n".join(l for l in p.stderr.splitlines() if "lost" in l or "Invalid" in l or "uninit" in l))
-else:
-    print("   valgrind not installed: skipped")
 
-print(f"\n==> {fails} FAILURE(S), {perfs} PERF WARNING(S)")
-sys.exit(1 if fails else 0)
+def t_fuzz(s, rng, runs, big):
+    section(f"Fuzz ({runs} runs per size/mode)")
+    sizes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 50, 100]
+    if not s.vg:
+        sizes += [200, 500] + ([1000] if big else [])
+    modes = [None, "--simple", "--medium", "--complex", "--adaptive"]
+    for n in sizes:
+        r = runs if n <= 100 else max(1, runs // 3)
+        for mode in modes:
+            if mode == "--simple" and n > 200 and s.vg:
+                continue
+            for _ in range(r):
+                kind = rng.randrange(6)
+                if kind == 0:
+                    nums = uniq(rng, n)
+                elif kind == 1:
+                    nums = nearly_sorted(rng, n, max(1, n // 10))
+                elif kind == 2:
+                    nums = sorted(uniq(rng, n), reverse=True)
+                elif kind == 3:
+                    nums = sorted(uniq(rng, n))
+                elif kind == 4:
+                    pool = [INT_MIN, INT_MAX, 0, -1, 1] + rng.sample(range(-10**6, 10**6), max(0, n))
+                    nums = rng.sample(pool[:max(n, 1)] if n >= 1 else [], n) if n <= len(pool) else pool
+                    nums = list(dict.fromkeys(nums))[:n] or [0]
+                else:
+                    nums = uniq(rng, n, -10**9, 10**9)
+                args = to_args(rng, nums)
+                flags = []
+                if mode:
+                    flags.append(mode)
+                if rng.random() < 0.4:
+                    flags.insert(rng.randint(0, len(flags)), "--bench")
+                s.verify_sort(flags + args, nums, strict_determinism=(rng.random() < 0.1))
+
+
+def t_devfull(s):
+    section("Write failure (stdout=/dev/full) -> Error + no leaks")
+    if not os.path.exists("/dev/full"):
+        print("  /dev/full not available, skipped")
+        return
+    inputs = [[5, 4, 3, 2, 1], [2, 1], [3, 1, 2], list(range(30, 0, -1)),
+              random.Random(7).sample(range(100), 100), list(range(100, 0, -1))]
+    for nums in inputs:
+        for flag in ("--simple", "--medium", "--complex", "--adaptive", None):
+            argv = ([flag] if flag else []) + [str(x) for x in nums]
+            s.expect_error(argv, to_devfull=True)
+            s.expect_error(["--bench"] + argv, to_devfull=True)
+
+
+def t_limits(s, rng, args):
+    section("Operation counts (random inputs)")
+    for n, limit in ((100, args.limit100), (500, args.limit500)):
+        if s.vg and n > 100:
+            continue
+        for flag in ("--simple", "--medium", "--complex", "--adaptive"):
+            counts = []
+            for _ in range(args.stat_runs):
+                nums = rng.sample(range(-10**5, 10**5), n)
+                ops = s.verify_sort([flag] + [str(x) for x in nums], nums)
+                if ops is not None:
+                    counts.append(len(ops))
+            if not counts:
+                continue
+            mx = max(counts)
+            line = (f"  n={n:<4} {flag:<10} min={min(counts):<6} "
+                    f"avg={sum(counts) // len(counts):<6} max={mx}")
+            if limit and flag in ("--complex", "--adaptive"):
+                ok = s.check(mx <= limit, f"{flag} n={n}: max {mx} ops exceeds limit {limit}",
+                             f"{flag} with n={n}")
+                line += f"   limit {limit}: {'OK' if ok else 'FAIL'}"
+            print(line)
+
+
+# --------------------------------------------------------------------------- #
+def main():
+    ap = argparse.ArgumentParser(description="Strict push_swap tester")
+    ap.add_argument("--bin", default="./push_swap")
+    ap.add_argument("--valgrind", action="store_true", help="wrap EVERY run in valgrind")
+    ap.add_argument("--runs", type=int, default=10, help="fuzz runs per size/mode")
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--timeout", type=float, default=10.0)
+    ap.add_argument("--big", action="store_true", help="also test n=1000")
+    ap.add_argument("--limit100", type=int, default=0, help="max ops for n=100 (complex/adaptive)")
+    ap.add_argument("--limit500", type=int, default=0, help="max ops for n=500 (complex/adaptive)")
+    ap.add_argument("--stat-runs", type=int, default=20)
+    args = ap.parse_args()
+
+    if not (os.path.isfile(args.bin) and os.access(args.bin, os.X_OK)):
+        sys.exit(f"cannot execute {args.bin!r} (build it first or pass --bin)")
+    if args.valgrind and not shutil_which("valgrind"):
+        sys.exit("valgrind not found")
+
+    seed = args.seed if args.seed is not None else random.randrange(10**9)
+    rng = random.Random(seed)
+    print(f"seed = {seed}   (rerun with --seed {seed} to reproduce)")
+
+    s = Suite(args)
+    t_errors(s)
+    t_silent(s)
+    t_valid_formats(s)
+    t_small_exhaustive(s, args.valgrind)
+    t_bench_consistency(s, rng)
+    t_fuzz(s, rng, args.runs, args.big)
+    t_devfull(s)
+    t_limits(s, rng, args)
+
+    print("\n" + "=" * 70)
+    print(f"{s.checks} checks, {len(s.fails)} failed")
+    seen = set()
+    shown = 0
+    for msg, cmd in s.fails:
+        key = (msg.split(":")[0][:60], (cmd or "")[:40])
+        if key in seen:
+            continue
+        seen.add(key)
+        shown += 1
+        if shown > s.max_print:
+            print(f"... and more (showing first {s.max_print} distinct failures)")
+            break
+        print(f"\n[FAIL] {msg}")
+        if cmd:
+            c = cmd if len(cmd) < 300 else cmd[:300] + " ..."
+            print(f"       cmd: {c}")
+    sys.exit(1 if s.fails else 0)
+
+
+def shutil_which(name):
+    from shutil import which
+    return which(name)
+
+
+if __name__ == "__main__":
+    main()

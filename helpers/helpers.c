@@ -6,14 +6,16 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:04 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/14 08:34:20 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:10:38 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_error(void)
+int	ft_error(t_node **a, t_node **b)
 {
+	free_list(a);
+	free_list(b);
 	ft_putstr_fd("Error\n", 2);
 	exit(1);
 }

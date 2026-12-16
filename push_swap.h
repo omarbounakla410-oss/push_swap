@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:26:13 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/13 10:59:01 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/16 12:11:00 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 size_t				ft_strlen(const char *s);
 int					is_strnum(char *c);
 size_t				ft_min(size_t a, size_t b);
-int					ft_error(void);
+int					ft_error(t_node **a, t_node **b);
 int					adaptive_sort(t_node **a, t_node **b, double disorder,
 						t_opps *opps);
 int					list_size(t_node *list);

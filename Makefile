@@ -37,12 +37,24 @@ SRCS = algorithms/adaptive_sort.c \
 	main.c 
 
 
+OBJS = $(SRCS:.c=.o)
+
+
 all : $(NAME)
 
-$(NAME) : $(SRCS) $(HEADER)
-	$(CC) $(CFLAGS) $(SRCS) -o $(NAME)
 
-fclean : 
+$(NAME) : $(OBJS) $(HEADER)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+
+.o : .c $(HEADER)
+	$(CC) $(CFLAGS) $< -o $@ 
+
+
+fclean : clean
 	rm -rf $(NAME)
+
+clean : 
+	rm -rf $(OBJS)
 
 re : fclean all
