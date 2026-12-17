@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:13:09 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/16 18:18:48 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:21:44 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	print_bench(t_opps opps, t_flags f)
 	int	i;
 
 	i = (int)(opps.disorder * 10000);
-	ft_putstr_fd("[bench] disorder:  ", 2);
+	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(i / 100, 2);
 	ft_putstr_fd(".", 2);
 	ft_putchar((i % 100) / 10 + '0', 2);

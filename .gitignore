@@ -1,1 +1,5 @@
-another_things/
+*.o
+push_swap
+checker
+*.a
+.DS_Store

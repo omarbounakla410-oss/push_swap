@@ -6,7 +6,7 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 19:58:37 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/16 18:40:26 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:21:31 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	print_strategy(t_opps opps, t_flags f)
 	else if (f.mode == ADAPTIVE)
 	{
 		ft_putstr_fd("strategy: Adaptive /", 2);
-		if (opps.disorder < 0.2)
+		if (opps.mode == SIMPLE)
 			ft_putstr_fd(" O(n²)", 2);
-		else if (opps.disorder < 0.5)
+		else if (opps.mode == MEDIUM)
 			ft_putstr_fd(" O(n√n)", 2);
 		else
 			ft_putstr_fd(" O(n log n)", 2);
