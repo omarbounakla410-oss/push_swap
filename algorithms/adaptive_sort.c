@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:51:12 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 13:49:49 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:43:26 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	adaptive_sort(t_node **a, t_node **b, double disorder, t_opps *opps)
 {
 	if (!a || !b || !opps)
 		return (-1);
-	if (disorder < 0.2)
+	if (disorder < 0.2 || list_size(*a) <= 10)
 	{
 		opps->mode = SIMPLE;
 		return (simple_sort(a, b, opps));

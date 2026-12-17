@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ra_rb_rr.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:35:57 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/12 13:51:27 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:10:38 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,7 @@ int	ra(t_node **a, t_opps *opps)
 	ret = stack_rotate(a);
 	if (ret <= 0)
 		return (ret);
-	if (ft_putstr_fd("ra\n", 1) == -1)
-		return (-1);
+	ft_putstr_fd("ra\n", 1);
 	opps->ra++;
 	opps->count++;
 	return (1);
@@ -37,8 +36,7 @@ int	rb(t_node **b, t_opps *opps)
 	ret = stack_rotate(b);
 	if (ret <= 0)
 		return (ret);
-	if (ft_putstr_fd("rb\n", 1) == -1)
-		return (-1);
+	ft_putstr_fd("rb\n", 1);
 	opps->rb++;
 	opps->count++;
 	return (1);
@@ -59,8 +57,7 @@ int	rr(t_node **a, t_node **b, t_opps *opps)
 		return (-1);
 	if (ret_a == 0 && ret_b == 0)
 		return (0);
-	if (ft_putstr_fd("rr\n", 1) == -1)
-		return (-1);
+	ft_putstr_fd("rr\n", 1);
 	opps->rr++;
 	opps->count++;
 	return (1);
