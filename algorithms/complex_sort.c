@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 13:22:16 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/14 15:04:49 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/16 18:14:04 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ int	complex_sort(t_node **a, t_node **b, t_opps *opps)
 	int	i;
 
 	i = 0;
+	if (list_size(*a) <= 5)
+		return (simple_sort(a, b, opps));
 	max_bit = get_max_bit(*a);
 	assign_ranks(*a);
 	while (i < max_bit && !is_sorted(*a))

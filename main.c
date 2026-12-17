@@ -6,12 +6,11 @@
 /*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:51:56 by mlrhali           #+#    #+#             */
-/*   Updated: 2026/12/16 12:11:26 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:19:24 by obounakl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 int	ft_sort(t_node **a, t_node **b, t_mode mode, t_opps *opps)
 {
