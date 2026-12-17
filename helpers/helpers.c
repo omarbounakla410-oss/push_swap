@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: obounakl <obounakl@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:18:04 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/16 12:10:38 by obounakl         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:06:31 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,6 @@ int	ft_putstr_fd(char *s, int fd)
 {
 	if (!s)
 		return (-1);
-	while (*s)
-	{
-		if (write(fd, s, 1) == -1)
-			return (-1);
-		s++;
-	}
+	write(fd, s, ft_strlen(s));
 	return (1);
 }

@@ -46,10 +46,8 @@ all : $(NAME)
 $(NAME) : $(OBJS) $(HEADER)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-
-.o : .c $(HEADER)
-	$(CC) $(CFLAGS) $< -o $@ 
-
+%.o : %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@ 
 
 fclean : clean
 	rm -rf $(NAME)

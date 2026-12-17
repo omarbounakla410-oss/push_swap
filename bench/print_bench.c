@@ -6,7 +6,7 @@
 /*   By: mlrhali <mlrhali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:13:09 by obounakl          #+#    #+#             */
-/*   Updated: 2026/12/13 11:29:00 by mlrhali          ###   ########.fr       */
+/*   Updated: 2026/12/17 11:49:07 by mlrhali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,14 +48,14 @@ void	print_bench(t_opps opps, t_flags f)
 	int	i;
 
 	i = (int)(opps.disorder * 10000);
-	ft_putstr_fd("[bench] disorder:  ", 2);
+	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(i / 100, 2);
-	ft_putstr_fd(",", 2);
+	ft_putstr_fd(".", 2);
 	ft_putchar((i % 100) / 10 + '0', 2);
 	ft_putchar((i % 100) % 10 + '0', 2);
 	ft_putstr_fd("%\n", 2);
 	print_strategy(opps, f);
-	ft_putstr_fd("[bench] total_ops : ", 2);
+	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(opps.count, 2);
 	ft_putstr_fd("\n", 2);
 	print_opps(opps);
